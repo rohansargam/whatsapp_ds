@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp DS Analysis – Academic Prototype (Activity 3)</title>
+<style>
+:root {
+  --wa-teal: #008069;
+  --wa-teal-dark: #075e54;
+  --wa-green: #25d366;
+  --wa-light-green: #dcf8c6;
+  --wa-bg: #eae6df;
+  --card-bg: #ffffff;
+  --text-main: #111b21;
+  --text-sub: #54656f;
+  --border: #e9edef;
+  --accent-gold: #ffb703;
+  --accent-blue: #0284c7;
+  --danger: #ef4444;
+  --shadow: 0 2px 8px rgba(11, 20, 26, 0.08);
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--wa-bg);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header & Banner */
+.top-header {
+  background-color: var(--wa-teal-dark);
+  color: #fff;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+.brand-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-title h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.brand-badge {
+  background: rgba(255,255,255,0.18);
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Operation Log Banner */
+#op-log {
+  background: #ffffff;
+  border-left: 6px solid var(--wa-green);
+  padding: 10px 20px;
+  margin: 12px 20px 0 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#op-log .log-text { font-weight: 500; color: var(--text-main); }
+#op-log .complexity-tag {
+  background: var(--wa-light-green);
+  color: var(--wa-teal-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid #b7e4a8;
+}
+
+/* Layout */
+.layout {
+  display: flex;
+  flex: 1;
+  padding: 14px 20px 20px 20px;
+  gap: 18px;
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Sidebar Nav */
+.sidebar {
+  width: 250px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow);
+  height: fit-content;
+}
+.sidebar-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-sub);
+  padding: 6px 12px;
+  letter-spacing: 0.5px;
+}
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+.nav-btn:hover { background: #f0f2f5; color: var(--wa-teal); }
+.nav-btn.active {
+  background: var(--wa-teal);
+  color: #ffffff;
+  font-weight: 600;
+}
+.nav-btn span.badge {
+  margin-left: auto;
+  background: rgba(0,0,0,0.08);
+  font-size: 0.75rem;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+.nav-btn.active span.badge {
+  background: rgba(255,255,255,0.25);
+  color: #fff;
+}
+.sidebar-foot {
+  margin-top: 20px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  font-size: 0.75rem;
+  color: var(--text-sub);
+  line-height: 1.4;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* Main Content Panels */
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+.panel { display: none; }
+.panel.active { display: block; animation: fadeIn 0.2s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Cards & Components */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.card-title {
+  font-size: 1.1rem;
+  color: var(--wa-teal-dark);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-sub);
+  margin-top: -6px;
+  margin-bottom: 14px;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+/* Stat Widgets */
+.stat-card {
+  background: #ffffff;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-top: 4px solid var(--wa-teal);
+  text-align: center;
+}
+.stat-card b {
+  display: block;
+  font-size: 1.8rem;
+  color: var(--wa-teal-dark);
+  margin-bottom: 2px;
+}
+.stat-card span {
+  font-size: 0.82rem;
+  color: var(--text-sub);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+/* Forms & Buttons */
+.form-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+input, select {
+  padding: 9px 12px;
+  border: 1px solid #c7d2d6;
+  border-radius: 7px;
+  font-size: 0.9rem;
+  background: #ffffff;
+  color: var(--text-main);
+  outline: none;
+  flex: 1;
+  min-width: 140px;
+  transition: border-color 0.2s;
+}
+input:focus, select:focus {
+  border-color: var(--wa-teal);
+  box-shadow: 0 0 0 2px rgba(0, 128, 105, 0.15);
+}
+.btn {
+  background: var(--wa-teal);
+  color: #ffffff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 7px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s;
+}
+.btn:hover { background: var(--wa-teal-dark); }
+.btn.btn-sec { background: #4b5563; }
+.btn.btn-sec:hover { background: #374151; }
+.btn.btn-danger { background: var(--danger); }
+.btn.btn-danger:hover { background: #dc2626; }
+.btn.btn-accent { background: #d97706; }
+.btn.btn-accent:hover { background: #b45309; }
+.btn.btn-green { background: #15803d; }
+.btn.btn-green:hover { background: #166534; }
+
+/* Visual Data Structure Displays */
+.ds-container {
+  background: #f7f9fa;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 10px;
+  min-height: 120px;
+}
+
+/* Queue Flow Display */
+.queue-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 12px 6px;
+}
+.queue-node {
+  background: #ffffff;
+  border: 2px solid var(--wa-teal);
+  border-radius: 8px;
+  padding: 10px 14px;
+  min-width: 180px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+  position: relative;
+  transition: transform 0.2s;
+}
+.queue-node.front {
+  border-color: #f59e0b;
+  background: #fffbeb;
+}
+.queue-node .q-meta {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--wa-teal-dark);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+.queue-node .q-text {
+  font-size: 0.88rem;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pointer-pill {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  flex-shrink: 0;
+}
+.front-pill { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+.rear-pill { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+.arr-sym { font-size: 1.4rem; color: #94a3b8; font-weight: bold; flex-shrink: 0; }
+
+/* Linked List Display */
+.ll-chain {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 14px 6px;
+}
+.ll-node-box {
+  display: flex;
+  border: 2px solid var(--wa-teal);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.ll-node-box.highlight {
+  border-color: #eab308;
+  background: #fef08a;
+  box-shadow: 0 0 10px rgba(234, 179, 8, 0.4);
+}
+.ll-node-data {
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  max-width: 170px;
+}
+.ll-node-ptr {
+  background: #e2e8f0;
+  padding: 8px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+  border-left: 1px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ll-null {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px dashed #f87171;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+
+/* Chat bubble realistic UI */
+.chat-window {
+  background: #efeae2;
+  border-radius: 8px;
+  padding: 16px;
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid #d1d7db;
+}
+.bubble {
+  max-width: 75%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+  line-height: 1.35;
+  position: relative;
+}
+.bubble.incoming {
+  align-self: flex-start;
+  background: #ffffff;
+  border-top-left-radius: 0;
+}
+.bubble.outgoing {
+  align-self: flex-end;
+  background: var(--wa-light-green);
+  border-top-right-radius: 0;
+}
+.bubble.search-hit {
+  outline: 3px solid #f59e0b;
+}
+.bubble-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 0.72rem;
+  color: var(--text-sub);
+  margin-top: 4px;
+}
+
+/* Stack Bucket Display */
+.stack-bucket {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 8px 4px;
+}
+.stack-item {
+  background: #ffffff;
+  border: 2px solid #94a3b8;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s;
+}
+.stack-item.top-item {
+  border-color: #d97706;
+  background: #fffbeb;
+  font-weight: 600;
+}
+.stack-item .top-tag {
+  background: #d97706;
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* SVG Graph Display */
+.graph-svg-wrap {
+  width: 100%;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+svg { width: 100%; height: auto; max-height: 360px; }
+line.graph-edge { stroke: #cbd5e1; stroke-width: 2.5; }
+line.graph-edge.highlight { stroke: #eab308; stroke-width: 5; stroke-dasharray: 4; animation: dash 1s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -8; } }
+circle.graph-node { fill: var(--wa-teal); stroke: #ffffff; stroke-width: 3.5; cursor: pointer; transition: fill 0.2s; }
+circle.graph-node.active-path { fill: #eab308; }
+text.node-label { fill: #ffffff; font-weight: 700; font-size: 13px; text-anchor: middle; pointer-events: none; }
+text.node-sub { fill: var(--text-main); font-size: 12px; font-weight: 600; text-anchor: middle; }
+
+/* Table styling */
+table.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin-top: 8px;
+}
+table.ds-table th, table.ds-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+table.ds-table th {
+  background: var(--wa-teal-dark);
+  color: #ffffff;
+  font-weight: 600;
+}
+table.ds-table tr:nth-child(even) { background: #f8fafc; }
+
+/* Demo Mode Box */
+.demo-banner {
+  background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+  color: #ffffff;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow);
+}
+.demo-step-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .layout { flex-direction: column; }
+  .sidebar { width: 100%; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="top-header">
+  <div class="brand-title">
+    <span style="font-size: 1.6rem;">💬</span>
+    <div>
+      <h1>WhatsApp: Data Structure Analysis <span class="brand-badge">Activity 3 Prototype</span></h1>
+      <small style="opacity: 0.8; font-size: 0.76rem;">S.Y. B.Tech Computer Engineering | Zeal College of Engineering & Research</small>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-green" onclick="startGuidedDemo()">▶️ Run Exhibition Demo</button>
+    <button class="btn btn-sec" onclick="loadSampleData()">⚡ Load Sample</button>
+    <button class="btn btn-danger" onclick="resetPrototype()">↺ Reset All</button>
+  </div>
+</header>
+
+<!-- Operation Notification & Big-O Tag -->
+<div id="op-log">
+  <div class="log-text" id="log-text">System initialized. Click "Load Sample" or run the "Exhibition Demo".</div>
+  <div class="complexity-tag" id="log-complexity">Big-O: O(1)</div>
+</div>
+
+<!-- Main Grid Layout -->
+<div class="layout">
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Demonstration Panels</div>
+    <button class="nav-btn active" data-target="panel-dash">
+      <span>🏠</span> Dashboard
+    </button>
+    <button class="nav-btn" data-target="panel-graph">
+      <span>👥</span> 1. Contacts (Graph) <span class="badge" id="badge-users">0</span>
+    </button>
+    <button class="nav-btn" data-target="panel-queue">
+      <span>📨</span> 2. Msg Queue (Queue) <span class="badge" id="badge-queue">0</span>
+    </button>
+    <button class="nav-btn" data-target="panel-chat">
+      <span>💬</span> 3. Chat History (List) <span class="badge" id="badge-chat">0</span>
+    </button>
+    <button class="nav-btn" data-target="panel-undo">
+      <span>↩️</span> 4. Actions / Undo (Stack) <span class="badge" id="badge-stack">0</span>
+    </button>
+    <button class="nav-btn" data-target="panel-perf">
+      <span>📊</span> 5. Big-O Benchmark
+    </button>
+
+    <div class="sidebar-foot">
+      <b>Project Theme:</b> "From Data Structure to Real-World Application"<br>
+      <b>Platform:</b> WhatsApp Concept<br>
+      <span id="db-status" style="display:inline-block; margin-top: 6px; color: var(--wa-teal); font-weight:600;">🗄️ IndexedDB: Connected</span>
+    </div>
+  </aside>
+
+  <!-- Content Section -->
+  <main class="main-content">
+
+    <!-- 1. DASHBOARD PANEL -->
+    <section id="panel-dash" class="panel active">
+      <!-- Exhibition Banner -->
+      <div class="demo-banner">
+        <div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 4px;">🎯 College Exhibition Walkthrough Mode</h3>
+          <p style="font-size: 0.85rem; opacity: 0.9;">Run a step-by-step automated demonstration of all 4 data structures for external evaluators.</p>
+        </div>
+        <button class="btn btn-accent" style="color: #fff; font-weight: 700;" onclick="startGuidedDemo()">Start Guided Tour</button>
+      </div>
+
+      <!-- Quick Metrics -->
+      <div class="grid-4" id="stat-widgets" style="margin-bottom: 16px;">
+        <div class="stat-card"><b id="st-users">0</b><span>Vertices (Users)</span></div>
+        <div class="stat-card"><b id="st-edges">0</b><span>Edges (Connections)</span></div>
+        <div class="stat-card"><b id="st-queue">0</b><span>Queue Waiting (FIFO)</span></div>
+        <div class="stat-card"><b id="st-stack">0</b><span>Stack Depth (LIFO)</span></div>
+      </div>
+
+      <!-- Mapping Summary Table -->
+      <div class="card">
+        <div class="card-title">
+          <span>📋 Data Structure to WhatsApp Feature Mapping</span>
+          <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-sub);">Academic Mapping (Activity 2 & 3)</span>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="ds-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Target Data Structure</th>
+                <th>Underlying Representation</th>
+                <th>Primary Operations</th>
+                <th>Time Complexity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>1. Contacts & Connections</b></td>
+                <td><span class="badge" style="background:#e0f2fe; color:#0369a1; padding:3px 8px; border-radius:4px; font-weight:600;">Graph</span></td>
+                <td>Adjacency List (Map of User → Set of Neighbors)</td>
+                <td>Add User, Connect, BFS Shortest Path, Mutuals</td>
+                <td>O(1) add edge, O(V + E) BFS traversal</td>
+              </tr>
+              <tr>
+                <td><b>2. Message Processing</b></td>
+                <td><span class="badge" style="background:#fef3c7; color:#92400e; padding:3px 8px; border-radius:4px; font-weight:600;">Queue</span></td>
+                <td>Singly Linked Nodes with Head (Front) & Tail (Rear)</td>
+                <td>Enqueue (send message), Dequeue (process message)</td>
+                <td>O(1) Enqueue, O(1) Dequeue (FIFO)</td>
+              </tr>
+              <tr>
+                <td><b>3. Chat History</b></td>
+                <td><span class="badge" style="background:#dcfce7; color:#166534; padding:3px 8px; border-radius:4px; font-weight:600;">Linked List</span></td>
+                <td>Singly Linked List with Head & Tail Pointers</td>
+                <td>Insert at End, Insert at Start, Keyword Search</td>
+                <td>O(1) insertion at ends, O(n) linear search</td>
+              </tr>
+              <tr>
+                <td><b>4. Recent Actions / Undo</b></td>
+                <td><span class="badge" style="background:#fce7f3; color:#9d174d; padding:3px 8px; border-radius:4px; font-weight:600;">Stack</span></td>
+                <td>LIFO Array with Top Pointer</td>
+                <td>Push action, Pop (Undo last action), Peek</td>
+                <td>O(1) Push, O(1) Pop (LIFO)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Architecture Flow -->
+      <div class="card">
+        <div class="card-title">🏗️ End-to-End System Pipeline</div>
+        <div class="card-subtitle">How user actions flow across the manually implemented Data Structure classes:</div>
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+          <div style="flex:1; min-width: 160px; background:#f1f5f9; padding: 12px; border-radius: 8px; border-left: 4px solid var(--wa-teal);">
+            <b>1. Graph Verification</b><br>
+            <small style="color:var(--text-sub);">Before sending, verifies sender & recipient have an edge in the Graph adjacency list.</small>
+          </div>
+          <span style="font-size: 1.5rem; color: #94a3b8;">→</span>
+          <div style="flex:1; min-width: 160px; background:#f1f5f9; padding: 12px; border-radius: 8px; border-left: 4px solid #f59e0b;">
+            <b>2. Queue Enqueue (FIFO)</b><br>
+            <small style="color:var(--text-sub);">Pending message is appended to the rear of the Queue. Guaranteed sequential order.</small>
+          </div>
+          <span style="font-size: 1.5rem; color: #94a3b8;">→</span>
+          <div style="flex:1; min-width: 160px; background:#f1f5f9; padding: 12px; border-radius: 8px; border-left: 4px solid #10b981;">
+            <b>3. Dequeue → Chat List</b><br>
+            <small style="color:var(--text-sub);">Message is processed from Queue front and appended to Linked List chat nodes.</small>
+          </div>
+          <span style="font-size: 1.5rem; color: #94a3b8;">⇄</span>
+          <div style="flex:1; min-width: 160px; background:#f1f5f9; padding: 12px; border-radius: 8px; border-left: 4px solid #ec4899;">
+            <b>4. Stack Undo (LIFO)</b><br>
+            <small style="color:var(--text-sub);">Every operation pushes a delta into the Stack. Pressing Undo pops and reverses it.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GRAPH: CONTACTS & CONNECTIONS -->
+    <section id="panel-graph" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span>👥 Feature 1: Contacts & Connections Network</span>
+          <span class="complexity-tag" style="background:#e0f2fe; color:#0369a1;">Data Structure: Undirected Graph</span>
+        </div>
+        <div class="card-subtitle">
+          Adjacency List Representation: Each user is a vertex ($V$), and every relationship is an undirected edge ($E$).
+        </div>
+
+        <div class="grid-2">
+          <!-- Controls -->
+          <div>
+            <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--wa-teal-dark);">Add User (Vertex)</h4>
+            <div class="form-row">
+              <input type="text" id="input-username" placeholder="Enter contact name (e.g. Aarav)">
+              <button class="btn" onclick="uiAddUser()">Add User</button>
+            </div>
+
+            <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--wa-teal-dark); margin-top: 14px;">Manage Connections (Edges)</h4>
+            <div class="form-row">
+              <select id="select-graph-u1"></select>
+              <select id="select-graph-u2"></select>
+            </div>
+            <div class="form-row">
+              <button class="btn btn-green" onclick="uiConnectUsers()">Connect (Add Edge)</button>
+              <button class="btn btn-danger" onclick="uiDisconnectUsers()">Remove Connection</button>
+            </div>
+
+            <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--wa-teal-dark); margin-top: 14px;">Graph Algorithms</h4>
+            <div class="form-row">
+              <button class="btn btn-accent" onclick="uiFindShortestPath()">Shortest Path (BFS)</button>
+              <button class="btn btn-sec" onclick="uiFindMutuals()">Mutual Contacts</button>
+              <button class="btn btn-sec" onclick="uiSuggestFriends()">Suggest Connections</button>
+            </div>
+
+            <!-- Adjacency List View -->
+            <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--wa-teal-dark); margin-top: 14px;">Internal Adjacency List Map</h4>
+            <div style="max-height: 180px; overflow-y: auto; border: 1px solid var(--border); border-radius: 6px;">
+              <table class="ds-table" id="table-adj"></table>
+            </div>
+          </div>
+
+          <!-- SVG Visualizer -->
+          <div>
+            <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--wa-teal-dark);">Interactive Graph Visualization</h4>
+            <div class="graph-svg-wrap">
+              <div id="graph-canvas-container" style="width: 100%;"></div>
+            </div>
+            <p style="font-size: 0.78rem; color: var(--text-sub); margin-top: 6px;">
+              💡 <b>BFS Shortest Path</b> is highlighted in gold dashes. Vertices show contact initials and degree.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. QUEUE: MESSAGE PROCESSING -->
+    <section id="panel-queue" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span>📨 Feature 2: Asynchronous Message Processing Pipeline</span>
+          <span class="complexity-tag" style="background:#fef3c7; color:#92400e;">Data Structure: Queue (FIFO)</span>
+        </div>
+        <div class="card-subtitle">
+          Realizes First-In, First-Out (FIFO) delivery order. Ensures messages sent first are processed and delivered first.
+        </div>
+
+        <div class="form-row">
+          <select id="select-queue-from" style="max-width: 160px;"></select>
+          <span style="align-self: center; font-weight: bold; color: var(--text-sub);">➔</span>
+          <select id="select-queue-to" style="max-width: 160px;"></select>
+          <input type="text" id="input-queue-text" placeholder="Type message payload..." style="flex: 2;">
+          <button class="btn" onclick="uiEnqueue()">Enqueue (Send)</button>
+          <button class="btn btn-accent" onclick="uiDequeue()">Dequeue (Process Next)</button>
+        </div>
+
+        <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--wa-teal-dark); margin-top: 16px;">
+          Live Queue Structure (<span id="queue-count">0</span> waiting messages)
+        </h4>
+        <div class="ds-container">
+          <div class="queue-strip" id="queue-visual-strip">
+            <span style="color: var(--text-sub); font-size: 0.85rem;">Queue is empty. Enqueue a message above.</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px; font-size: 0.82rem; color: var(--text-sub); line-height: 1.5;">
+          • <b>Enqueue Operation:</b> Creates a new node and points the current `tail.next` to it, advancing `tail`. Complexity: <b>O(1)</b>.<br>
+          • <b>Dequeue Operation:</b> Pops `head` node, advances `head = head.next`, and transfers payload to the Chat Linked List. Complexity: <b>O(1)</b>.
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LINKED LIST: CHAT HISTORY -->
+    <section id="panel-chat" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span>💬 Feature 3: Sequential Chat History</span>
+          <span class="complexity-tag" style="background:#dcfce7; color:#166534;">Data Structure: Singly Linked List</span>
+        </div>
+        <div class="card-subtitle">
+          Each message is an explicit node containing data and a pointer to the next message node. Supports sequential rendering and keyword search.
+        </div>
+
+        <div class="grid-2">
+          <!-- Controls & Visual List -->
+          <div>
+            <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--wa-teal-dark);">Direct Node Operations</h4>
+            <div class="form-row">
+              <select id="select-chat-from" style="max-width: 140px;"></select>
+              <select id="select-chat-to" style="max-width: 140px;"></select>
+              <input type="text" id="input-chat-text" placeholder="Direct message payload...">
+            </div>
+            <div class="form-row">
+              <button class="btn" onclick="uiChatAdd('last')">Append (addLast - O(1))</button>
+              <button class="btn btn-sec" onclick="uiChatAdd('first')">Prepend (addFirst - O(1))</button>
+            </div>
+
+            <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--wa-teal-dark); margin-top: 14px;">Linear Search Demonstration</h4>
+            <div class="form-row">
+              <input type="text" id="input-chat-search" placeholder="Enter keyword to search in nodes...">
+              <button class="btn btn-accent" onclick="uiSearchChat()">Search Nodes (O(n))</button>
+            </div>
+
+            <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--wa-teal-dark); margin-top: 14px;">
+              Linked List Memory / Node Chain Representation (<span id="chat-count">0</span> nodes)
+            </h4>
+            <div class="ds-container">
+              <div class="ll-chain" id="ll-visual-chain">
+                <span style="color: var(--text-sub); font-size: 0.85rem;">Linked list is empty (HEAD = NULL).</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Realistic Chat Window -->
+          <div>
+            <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--wa-teal-dark);">Rendered Conversation View</h4>
+            <div class="chat-window" id="chat-conversation-box">
+              <span style="color: var(--text-sub); font-size: 0.85rem; align-self: center;">No messages delivered yet. Process from the Queue or add above.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. STACK: RECENT ACTIONS / UNDO -->
+    <section id="panel-undo" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span>↩️ Feature 4: Recent Actions & Undo Operation</span>
+          <span class="complexity-tag" style="background:#fce7f3; color:#9d174d;">Data Structure: Stack (LIFO)</span>
+        </div>
+        <div class="card-subtitle">
+          Last-In, First-Out (LIFO) structure. Every mutation in the system pushes an undo delta. Clicking "Undo" pops and reverts the most recent action.
+        </div>
+
+        <div class="form-row">
+          <button class="btn btn-danger" onclick="uiUndo()">↩️ Undo Last Action (Pop - O(1))</button>
+          <button class="btn btn-sec" onclick="uiPeekStack()">👀 Peek Top Action (O(1))</button>
+        </div>
+
+        <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--wa-teal-dark); margin-top: 14px;">
+          Action Stack Frame View (Top to Bottom, Size: <span id="stack-count">0</span>)
+        </h4>
+        <div class="ds-container">
+          <div class="stack-bucket" id="stack-visual-bucket">
+            <span style="color: var(--text-sub); font-size: 0.85rem;">Stack is empty. Any action you perform will be pushed here.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. BENCHMARK & COMPLEXITY -->
+    <section id="panel-perf" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span>📊 Live Performance Analysis & Big-O Verification</span>
+          <span class="complexity-tag" style="background:#dcfce7; color:#166534;">Empirical Testing</span>
+        </div>
+        <div class="card-subtitle">
+          Runs batch operations directly on our pure JavaScript classes with varying input size $n$ to demonstrate Big-O growth curves.
+        </div>
+
+        <div class="form-row">
+          <button class="btn btn-green" onclick="runLiveBenchmark()">🚀 Run Benchmark (n = 1,000, 10,000, 50,000)</button>
+        </div>
+
+        <div style="overflow-x: auto; margin-top: 12px;">
+          <table class="ds-table" id="table-benchmark-results">
+            <thead>
+              <tr>
+                <th>Data Structure & Operation</th>
+                <th>Theoretical Big-O</th>
+                <th>n = 1,000</th>
+                <th>n = 10,000</th>
+                <th>n = 50,000</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="5" style="text-align:center; color: var(--text-sub);">Click "Run Benchmark" to execute live empirical tests.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Complexity Reference Card -->
+      <div class="card">
+        <div class="card-title">📚 Comprehensive Time & Space Complexity Reference</div>
+        <div style="overflow-x: auto;">
+          <table class="ds-table">
+            <thead>
+              <tr>
+                <th>Data Structure</th>
+                <th>Operation</th>
+                <th>Best Case</th>
+                <th>Average Case</th>
+                <th>Worst Case</th>
+                <th>Space Complexity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Graph (Adjacency List)</td><td>Add User (Vertex)</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(V)</td></tr>
+              <tr><td>Graph (Adjacency List)</td><td>Connect Users (Edge)</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(E)</td></tr>
+              <tr><td>Graph (Adjacency List)</td><td>BFS Shortest Path</td><td>O(1)</td><td>O(V + E)</td><td>O(V + E)</td><td>O(V) queue & visited</td></tr>
+              <tr><td>Queue (Linked Nodes)</td><td>Enqueue / Dequeue</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(n)</td></tr>
+              <tr><td>Linked List (Head/Tail)</td><td>Add First / Add Last</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(n)</td></tr>
+              <tr><td>Linked List (Head/Tail)</td><td>Keyword Search</td><td>O(1) (found at head)</td><td>O(n)</td><td>O(n)</td><td>O(1) aux</td></tr>
+              <tr><td>Stack (Top Index)</td><td>Push / Pop / Peek</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(n)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ========================================================================= -->
+<!-- PURE JAVASCRIPT DATA STRUCTURE IMPLEMENTATIONS (Handcrafted Classes)     -->
+<!-- ========================================================================= -->
+<script>
+/**
+ * 1. GRAPH DATA STRUCTURE (Adjacency List)
+ * Represents contacts and social connections.
+ */
+class Graph {
+  constructor() {
+    // Map where Key = Username (string), Value = Set of neighbor usernames
+    this.adj = new Map();
+  }
+
+  addUser(u) {
+    if (!u || this.adj.has(u)) return false;
+    this.adj.set(u, new Set());
+    return true;
+  }
+
+  removeUser(u) {
+    if (!this.adj.has(u)) return false;
+    // Remove edges from all neighbors
+    for (const neighbor of this.adj.get(u)) {
+      this.adj.get(neighbor).delete(u);
+    }
+    this.adj.delete(u);
+    return true;
+  }
+
+  addEdge(u, v) {
+    if (u === v || !this.adj.has(u) || !this.adj.has(v)) return false;
+    if (this.adj.get(u).has(v)) return false; // already connected
+    this.adj.get(u).add(v);
+    this.adj.get(v).add(u);
+    return true;
+  }
+
+  removeEdge(u, v) {
+    if (!this.hasEdge(u, v)) return false;
+    this.adj.get(u).delete(v);
+    this.adj.get(v).delete(u);
+    return true;
+  }
+
+  hasEdge(u, v) {
+    return this.adj.has(u) && this.adj.get(u).has(v);
+  }
+
+  users() {
+    return Array.from(this.adj.keys());
+  }
+
+  edges() {
+    const edgeList = [];
+    for (const [u, neighbors] of this.adj) {
+      for (const v of neighbors) {
+        if (u < v) edgeList.push([u, v]); // avoid duplicate undirected edges
+      }
+    }
+    return edgeList;
+  }
+
+  getMutuals(u, v) {
+    if (!this.adj.has(u) || !this.adj.has(v)) return [];
+    const setA = this.adj.get(u);
+    const setB = this.adj.get(v);
+    return Array.from(setA).filter(n => setB.has(n));
+  }
+
+  // Suggest connections (Friends-of-friends not yet directly connected)
+  suggestConnections(u) {
+    if (!this.adj.has(u)) return [];
+    const direct = this.adj.get(u);
+    const scores = new Map();
+
+    for (const friend of direct) {
+      for (const fof of this.adj.get(friend)) {
+        if (fof !== u && !direct.has(fof)) {
+          scores.set(fof, (scores.get(fof) || 0) + 1);
+        }
+      }
+    }
+    return Array.from(scores.entries())
+      .sort((a, b) => b[1] - a[1])
+      .map(([candidate, common]) => ({ candidate, common }));
+  }
+
+  // BFS Shortest Path: O(V + E)
+  shortestPath(start, target) {
+    if (!this.adj.has(start) || !this.adj.has(target)) return null;
+    if (start === target) return [start];
+
+    const visited = new Set([start]);
+    const parentMap = new Map([[start, null]]);
+    const queue = [start];
+
+    while (queue.length > 0) {
+      const current = queue.shift();
+      if (current === target) break;
+
+      for (const neighbor of this.adj.get(current)) {
+        if (!visited.has(neighbor)) {
+          visited.add(neighbor);
+          parentMap.set(neighbor, current);
+          queue.push(neighbor);
+        }
+      }
+    }
+
+    if (!parentMap.has(target)) return null; // No path exists
+
+    // Backtrack from target to start
+    const path = [];
+    let curr = target;
+    while (curr !== null) {
+      path.push(curr);
+      curr = parentMap.get(curr);
+    }
+    return path.reverse();
+  }
+
+  // BFS Traversal
+  bfs(start) {
+    if (!this.adj.has(start)) return [];
+    const visited = new Set([start]);
+    const queue = [start];
+    const order = [];
+    while (queue.length > 0) {
+      const curr = queue.shift();
+      order.push(curr);
+      for (const n of this.adj.get(curr)) {
+        if (!visited.has(n)) {
+          visited.add(n);
+          queue.push(n);
+        }
+      }
+    }
+    return order;
+  }
+}
+
+/**
+ * 2. QUEUE DATA STRUCTURE (FIFO)
+ * Handcrafted linked queue with Head and Tail pointers.
+ */
+class Node {
+  constructor(data) {
+    this.data = data;
+    this.next = null;
+  }
+}
+
+class Queue {
+  constructor() {
+    this.head = null; // Front
+    this.tail = null; // Rear
+    this.size = 0;
+  }
+
+  enqueue(item) {
+    const node = new Node(item);
+    if (!this.tail) {
+      this.head = node;
+      this.tail = node;
+    } else {
+      this.tail.next = node;
+      this.tail = node;
+    }
+    this.size++;
+  }
+
+  dequeue() {
+    if (!this.head) return null;
+    const removedData = this.head.data;
+    this.head = this.head.next;
+    if (!this.head) {
+      this.tail = null;
+    }
+    this.size--;
+    return removedData;
+  }
+
+  peek() {
+    return this.head ? this.head.data : null;
+  }
+
+  // Supporting undo: prepend back to front
+  prepend(item) {
+    const node = new Node(item);
+    node.next = this.head;
+    this.head = node;
+    if (!this.tail) this.tail = node;
+    this.size++;
+  }
+
+  // Supporting undo: pop from rear
+  removeLast() {
+    if (!this.head) return null;
+    if (this.head === this.tail) return this.dequeue();
+    let curr = this.head;
+    while (curr.next !== this.tail) {
+      curr = curr.next;
+    }
+    const val = this.tail.data;
+    curr.next = null;
+    this.tail = curr;
+    this.size--;
+    return val;
+  }
+
+  toArray() {
+    const arr = [];
+    let curr = this.head;
+    while (curr) {
+      arr.push(curr.data);
+      curr = curr.next;
+    }
+    return arr;
+  }
+}
+
+/**
+ * 3. SINGLY LINKED LIST DATA STRUCTURE
+ * Represents sequential chat history.
+ */
+class LinkedList {
+  constructor() {
+    this.head = null;
+    this.tail = null;
+    this.size = 0;
+  }
+
+  addLast(data) {
+    const node = new Node(data);
+    if (!this.tail) {
+      this.head = node;
+      this.tail = node;
+    } else {
+      this.tail.next = node;
+      this.tail = node;
+    }
+    this.size++;
+  }
+
+  addFirst(data) {
+    const node = new Node(data);
+    node.next = this.head;
+    this.head = node;
+    if (!this.tail) this.tail = node;
+    this.size++;
+  }
+
+  removeFirst() {
+    if (!this.head) return null;
+    const val = this.head.data;
+    this.head = this.head.next;
+    if (!this.head) this.tail = null;
+    this.size--;
+    return val;
+  }
+
+  removeLast() {
+    if (!this.head) return null;
+    if (this.head === this.tail) return this.removeFirst();
+    let curr = this.head;
+    while (curr.next !== this.tail) {
+      curr = curr.next;
+    }
+    const val = this.tail.data;
+    curr.next = null;
+    this.tail = curr;
+    this.size--;
+    return val;
+  }
+
+  // Linear Search: O(n)
+  search(predicate) {
+    let curr = this.head;
+    let index = 0;
+    while (curr) {
+      if (predicate(curr.data)) {
+        return { found: true, index, steps: index + 1, data: curr.data };
+      }
+      curr = curr.next;
+      index++;
+    }
+    return { found: false, index: -1, steps: index, data: null };
+  }
+
+  toArray() {
+    const arr = [];
+    let curr = this.head;
+    while (curr) {
+      arr.push(curr.data);
+      curr = curr.next;
+    }
+    return arr;
+  }
+}
+
+/**
+ * 4. STACK DATA STRUCTURE (LIFO)
+ * Stores operational deltas for undo capabilities.
+ */
+class Stack {
+  constructor() {
+    this.items = [];
+    this.top = -1;
+  }
+
+  push(item) {
+    this.items[++this.top] = item;
+  }
+
+  pop() {
+    if (this.top < 0) return null;
+    const item = this.items[this.top];
+    this.items.length = this.top;
+    this.top--;
+    return item;
+  }
+
+  peek() {
+    return this.top >= 0 ? this.items[this.top] : null;
+  }
+
+  isEmpty() {
+    return this.top < 0;
+  }
+
+  get size() {
+    return this.top + 1;
+  }
+
+  toArray() {
+    return this.items.slice().reverse(); // Top item first
+  }
+}
+
+// =========================================================================
+// APPLICATION CONTROLLER & INTEGRATION
+// =========================================================================
+let g = new Graph();
+let q = new Queue();
+let chatList = new LinkedList();
+let actionStack = new Stack();
+let msgCounter = 100;
+let highlightedPath = [];
+let highlightedSearchId = null;
+
+// UI helpers
+const getEl = id => document.getElementById(id);
+const getTimeStr = () => {
+  const d = new Date();
+  return d.getHours().toString().padStart(2, '0') + ':' + d.getMinutes().toString().padStart(2, '0');
+};
+
+function logOp(text, complexity = 'O(1)') {
+  getEl('log-text').innerHTML = text;
+  getEl('log-complexity').textContent = 'Big-O: ' + complexity;
+}
+
+function recordAction(action) {
+  actionStack.push(action);
+}
+
+function updateAllUI() {
+  renderSelectOptions();
+  renderStatsAndBadges();
+  renderGraphSVG();
+  renderAdjacencyTable();
+  renderQueueView();
+  renderChatView();
+  renderStackView();
+  saveToDatabase();
+}
+
+// ----------------- Graph Actions -----------------
+function uiAddUser() {
+  const name = getEl('input-username').value.trim();
+  if (!name) { alert('Please enter a username.'); return; }
+  if (!g.addUser(name)) { alert('User already exists in graph.'); return; }
+
+  recordAction({ type: 'ADD_USER', name });
+  logOp(`Graph.addUser("<b>${name}</b>"): Added new vertex.`, 'O(1)');
+  getEl('input-username').value = '';
+  updateAllUI();
+}
+
+function uiConnectUsers() {
+  const u1 = getEl('select-graph-u1').value;
+  const u2 = getEl('select-graph-u2').value;
+  if (!u1 || !u2 || u1 === u2) { alert('Please choose two distinct users.'); return; }
+  if (!g.addEdge(u1, u2)) { alert('Users are already connected.'); return; }
+
+  recordAction({ type: 'ADD_EDGE', u1, u2 });
+  logOp(`Graph.addEdge("<b>${u1}</b>", "<b>${u2}</b>"): Created undirected edge.`, 'O(1)');
+  updateAllUI();
+}
+
+function uiDisconnectUsers() {
+  const u1 = getEl('select-graph-u1').value;
+  const u2 = getEl('select-graph-u2').value;
+  if (!g.removeEdge(u1, u2)) { alert('No connection exists between these users.'); return; }
+
+  recordAction({ type: 'DEL_EDGE', u1, u2 });
+  logOp(`Graph.removeEdge("<b>${u1}</b>", "<b>${u2}</b>"): Connection removed.`, 'O(1)');
+  updateAllUI();
+}
+
+function uiFindShortestPath() {
+  const u1 = getEl('select-graph-u1').value;
+  const u2 = getEl('select-graph-u2').value;
+  if (!u1 || !u2) { alert('Select two users.'); return; }
+
+  const path = g.shortestPath(u1, u2);
+  highlightedPath = path || [];
+  renderGraphSVG();
+
+  if (path) {
+    logOp(`Graph.shortestPath (BFS): <b>${path.join(' ➔ ')}</b> (${path.length - 1} hops).`, 'O(V + E)');
+  } else {
+    logOp(`No path exists between <b>${u1}</b> and <b>${u2}</b>.`, 'O(V + E)');
+  }
+}
+
+function uiFindMutuals() {
+  const u1 = getEl('select-graph-u1').value;
+  const u2 = getEl('select-graph-u2').value;
+  if (u1 === u2) { alert('Choose two different users.'); return; }
+  const mutuals = g.getMutuals(u1, u2);
+  const text = mutuals.length ? mutuals.join(', ') : 'None';
+  logOp(`Mutual Contacts of ${u1} & ${u2}: <b>${text}</b>`, 'O(deg(u1))');
+}
+
+function uiSuggestFriends() {
+  const u = getEl('select-graph-u1').value;
+  const suggestions = g.suggestConnections(u);
+  if (!suggestions.length) {
+    logOp(`No connection suggestions for <b>${u}</b> (already connected or no mutuals).`, 'O(V + E)');
+  } else {
+    const list = suggestions.map(s => `${s.candidate} (${s.common} mutuals)`).join(', ');
+    logOp(`Suggested Connections for <b>${u}</b>: <b>${list}</b>`, 'O(V + E)');
+  }
+}
+
+// ----------------- Queue Actions -----------------
+function uiEnqueue() {
+  const from = getEl('select-queue-from').value;
+  const to = getEl('select-queue-to').value;
+  const text = getEl('input-queue-text').value.trim();
+
+  if (!from || !to || from === to) { alert('Select a valid sender and receiver.'); return; }
+  if (!text) { alert('Type a message first.'); return; }
+
+  // Social graph validation rule: Users must be connected in the Graph!
+  if (!g.hasEdge(from, to)) {
+    alert(`❌ Graph rule violation: ${from} and ${to} are not connected in Contacts graph! Please connect them first.`);
+    return;
+  }
+
+  const msg = { id: ++msgCounter, from, to, text, time: getTimeStr() };
+  q.enqueue(msg);
+  recordAction({ type: 'ENQUEUE', msg });
+  logOp(`Queue.enqueue(Msg #${msg.id}): Appended to Rear.`, 'O(1)');
+  getEl('input-queue-text').value = '';
+  updateAllUI();
+}
+
+function uiDequeue() {
+  const msg = q.dequeue();
+  if (!msg) {
+    alert('Queue Underflow: No messages waiting to be processed.');
+    return;
+  }
+
+  // Dequeued message automatically flows into the Chat Linked List
+  chatList.addLast(msg);
+  recordAction({ type: 'DEQUEUE_TO_CHAT', msg });
+  logOp(`Queue.dequeue(): Popped Msg #${msg.id} from FRONT (FIFO) ➔ Delivered into LinkedList.addLast().`, 'O(1)');
+  updateAllUI();
+}
+
+// ----------------- Linked List Actions -----------------
+function uiChatAdd(position) {
+  const from = getEl('select-chat-from').value;
+  const to = getEl('select-chat-to').value;
+  const text = getEl('input-chat-text').value.trim();
+
+  if (!from || !to || from === to) { alert('Select distinct users.'); return; }
+  if (!text) { alert('Enter message text.'); return; }
+
+  const msg = { id: ++msgCounter, from, to, text, time: getTimeStr() };
+  if (position === 'first') {
+    chatList.addFirst(msg);
+    recordAction({ type: 'CHAT_ADD_FIRST', msg });
+    logOp(`LinkedList.addFirst(Msg #${msg.id}): Prepended at HEAD pointer.`, 'O(1)');
+  } else {
+    chatList.addLast(msg);
+    recordAction({ type: 'CHAT_ADD_LAST', msg });
+    logOp(`LinkedList.addLast(Msg #${msg.id}): Appended at TAIL pointer.`, 'O(1)');
+  }
+  getEl('input-chat-text').value = '';
+  updateAllUI();
+}
+
+function uiSearchChat() {
+  const keyword = getEl('input-chat-search').value.trim().toLowerCase();
+  if (!keyword) { alert('Enter a keyword to search.'); return; }
+
+  const result = chatList.search(m => m.text.toLowerCase().includes(keyword));
+  if (result.found) {
+    highlightedSearchId = result.data.id;
+    logOp(`LinkedList.search("${keyword}"): <b>Found in Node #${result.data.id}</b> at index ${result.index} after ${result.steps} node comparison(s).`, 'O(n)');
+  } else {
+    highlightedSearchId = null;
+    logOp(`LinkedList.search("${keyword}"): <b>Not found</b>. Traversed all ${result.steps} node(s) reaching NULL pointer.`, 'O(n)');
+  }
+  renderChatView();
+}
+
+// ----------------- Stack Actions (Undo) -----------------
+function uiUndo() {
+  const action = actionStack.pop();
+  if (!action) {
+    alert('Stack Underflow: No recent actions to undo.');
+    return;
+  }
+
+  // Reverse action logic
+  switch (action.type) {
+    case 'ADD_USER':
+      g.removeUser(action.name);
+      logOp(`Stack.pop(): Undid <b>ADD_USER</b> "${action.name}". (LIFO)`, 'O(1)');
+      break;
+    case 'ADD_EDGE':
+      g.removeEdge(action.u1, action.u2);
+      logOp(`Stack.pop(): Undid <b>ADD_EDGE</b> "${action.u1} ↔ ${action.u2}". (LIFO)`, 'O(1)');
+      break;
+    case 'DEL_EDGE':
+      g.addEdge(action.u1, action.u2);
+      logOp(`Stack.pop(): Undid <b>DEL_EDGE</b> (Restored "${action.u1} ↔ ${action.u2}").`, 'O(1)');
+      break;
+    case 'ENQUEUE':
+      q.removeLast();
+      logOp(`Stack.pop(): Undid <b>ENQUEUE</b> of Msg #${action.msg.id}.`, 'O(1)');
+      break;
+    case 'DEQUEUE_TO_CHAT':
+      chatList.removeLast();
+      q.prepend(action.msg);
+      logOp(`Stack.pop(): Undid <b>PROCESS</b> (Removed Msg #${action.msg.id} from chat, restored to queue front).`, 'O(1)');
+      break;
+    case 'CHAT_ADD_LAST':
+      chatList.removeLast();
+      logOp(`Stack.pop(): Undid <b>CHAT_ADD_LAST</b> (Popped Msg #${action.msg.id}).`, 'O(1)');
+      break;
+    case 'CHAT_ADD_FIRST':
+      chatList.removeFirst();
+      logOp(`Stack.pop(): Undid <b>CHAT_ADD_FIRST</b> (Removed Head Msg #${action.msg.id}).`, 'O(1)');
+      break;
+  }
+  updateAllUI();
+}
+
+function uiPeekStack() {
+  const top = actionStack.peek();
+  if (!top) {
+    logOp('Stack.peek(): Stack is empty.', 'O(1)');
+  } else {
+    logOp(`Stack.peek(): Current top action is <b>${top.type}</b> (Not removed).`, 'O(1)');
+  }
+}
+
+// ----------------- RENDER FUNCTIONS -----------------
+function renderSelectOptions() {
+  const users = g.users();
+  const selectIds = ['select-graph-u1', 'select-graph-u2', 'select-queue-from', 'select-queue-to', 'select-chat-from', 'select-chat-to'];
+
+  selectIds.forEach((id, idx) => {
+    const el = getEl(id);
+    const prev = el.value;
+    el.innerHTML = users.map(u => `<option value="${u}">${u}</option>`).join('');
+    if (users.includes(prev)) {
+      el.value = prev;
+    } else if (users.length > 0) {
+      el.value = users[idx % 2 && users.length > 1 ? 1 : 0] || '';
+    }
+  });
+}
+
+function renderStatsAndBadges() {
+  getEl('st-users').textContent = g.users().length;
+  getEl('st-edges').textContent = g.edges().length;
+  getEl('st-queue').textContent = q.size;
+  getEl('st-stack').textContent = actionStack.size;
+
+  getEl('badge-users').textContent = g.users().length;
+  getEl('badge-queue').textContent = q.size;
+  getEl('badge-chat').textContent = chatList.size;
+  getEl('badge-stack').textContent = actionStack.size;
+
+  getEl('queue-count').textContent = q.size;
+  getEl('chat-count').textContent = chatList.size;
+  getEl('stack-count').textContent = actionStack.size;
+}
+
+function renderAdjacencyTable() {
+  const users = g.users();
+  if (!users.length) {
+    getEl('table-adj').innerHTML = '<tr><td style="color:var(--text-sub); text-align:center;">No users registered yet.</td></tr>';
+    return;
+  }
+  let html = '<thead><tr><th>Vertex (User)</th><th>Degree</th><th>Neighbors [Adjacency Set]</th></tr></thead><tbody>';
+  users.forEach(u => {
+    const n = Array.from(g.adj.get(u));
+    html += `<tr>
+      <td><b>${u}</b></td>
+      <td><span style="background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:600;">${n.length}</span></td>
+      <td>${n.length ? n.join(', ') : '<i style="color:#94a3b8;">None</i>'}</td>
+    </tr>`;
+  });
+  html += '</tbody>';
+  getEl('table-adj').innerHTML = html;
+}
+
+function renderGraphSVG() {
+  const users = g.users();
+  const container = getEl('graph-canvas-container');
+  if (!users.length) {
+    container.innerHTML = '<p style="text-align:center; padding:30px; color:var(--text-sub);">No users yet. Add users to draw the graph.</p>';
+    return;
+  }
+
+  const W = 460, H = 320, cx = W / 2, cy = H / 2, radius = 115;
+  const pos = {};
+  users.forEach((u, i) => {
+    const angle = (2 * Math.PI * i / users.length) - Math.PI / 2;
+    pos[u] = { x: cx + radius * Math.cos(angle), y: cy + radius * Math.sin(angle) };
+  });
+
+  const isEdgeInPath = (u1, u2) => {
+    if (!highlightedPath || highlightedPath.length < 2) return false;
+    for (let i = 0; i < highlightedPath.length - 1; i++) {
+      if ((highlightedPath[i] === u1 && highlightedPath[i+1] === u2) ||
+          (highlightedPath[i] === u2 && highlightedPath[i+1] === u1)) {
+        return true;
+      }
+    }
+    return false;
+  };
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}">`;
+
+  // Draw Edges
+  g.edges().forEach(([u1, u2]) => {
+    const hl = isEdgeInPath(u1, u2);
+    svg += `<line class="graph-edge ${hl ? 'highlight' : ''}" x1="${pos[u1].x}" y1="${pos[u1].y}" x2="${pos[u2].x}" y2="${pos[u2].y}" />`;
+  });
+
+  // Draw Vertices
+  users.forEach(u => {
+    const inPath = highlightedPath.includes(u);
+    const p = pos[u];
+    svg += `
+      <g>
+        <circle class="graph-node ${inPath ? 'active-path' : ''}" cx="${p.x}" cy="${p.y}" r="22" onclick="alert('User: ${u} | Degree: ${g.adj.get(u).size}')" />
+        <text class="node-label" x="${p.x}" y="${p.y + 5}">${u.charAt(0).toUpperCase()}</text>
+        <text class="node-sub" x="${p.x}" y="${p.y + 36}">${u}</text>
+      </g>
+    `;
+  });
+
+  svg += '</svg>';
+  container.innerHTML = svg;
+}
+
+function renderQueueView() {
+  const items = q.toArray();
+  const strip = getEl('queue-visual-strip');
+  if (!items.length) {
+    strip.innerHTML = '<span style="color: var(--text-sub); font-size: 0.85rem;">Queue is empty (Underflow condition). Enqueue a message to see FIFO flow.</span>';
+    return;
+  }
+
+  let html = `<div class="pointer-pill front-pill">FRONT<br>Head Pointer (Next out)</div><span class="arr-sym">➔</span>`;
+  items.forEach((m, idx) => {
+    const isFront = idx === 0;
+    html += `
+      <div class="queue-node ${isFront ? 'front' : ''}">
+        <div class="q-meta">
+          <span>Msg #${m.id}</span>
+          <span>${m.time}</span>
+        </div>
+        <div style="font-weight:600; font-size:0.8rem; color:var(--wa-teal-dark); margin-bottom:2px;">
+          ${m.from} ➔ ${m.to}
+        </div>
+        <div class="q-text" title="${m.text}">"${m.text}"</div>
+      </div>
+    `;
+    if (idx < items.length - 1) {
+      html += `<span class="arr-sym">➔</span>`;
+    }
+  });
+  html += `<span class="arr-sym">➔</span><div class="pointer-pill rear-pill">REAR<br>Tail Pointer (Next in)</div>`;
+  strip.innerHTML = html;
+}
+
+function renderChatView() {
+  const nodes = chatList.toArray();
+  const chainEl = getEl('ll-visual-chain');
+  const convoEl = getEl('chat-conversation-box');
+
+  if (!nodes.length) {
+    chainEl.innerHTML = '<span class="ll-null">HEAD = NULL</span>';
+    convoEl.innerHTML = '<span style="color: var(--text-sub); font-size: 0.85rem; align-self: center;">No messages delivered yet. Dequeue from Queue or use Add Last.</span>';
+    return;
+  }
+
+  // Linked list node visual
+  let chainHtml = `<div class="pointer-pill" style="background:#e2e8f0; font-weight:700;">HEAD</div><span class="arr-sym">➔</span>`;
+  nodes.forEach(m => {
+    const isHit = m.id === highlightedSearchId;
+    chainHtml += `
+      <div class="ll-node-box ${isHit ? 'highlight' : ''}">
+        <div class="ll-node-data">
+          <b>#${m.id}</b>: ${m.from} ➔ ${m.to}<br>
+          <span style="color:var(--text-sub); font-size:0.75rem;">"${m.text.slice(0, 18)}${m.text.length > 18 ? '...' : ''}"</span>
+        </div>
+        <div class="ll-node-ptr">next •</div>
+      </div>
+      <span class="arr-sym">➔</span>
+    `;
+  });
+  chainHtml += `<div class="ll-null">NULL</div>`;
+  chainEl.innerHTML = chainHtml;
+
+  // Realistic WhatsApp bubble chat
+  const firstSender = nodes[0].from;
+  let convoHtml = '';
+  nodes.forEach(m => {
+    const isOut = m.from === firstSender;
+    const isHit = m.id === highlightedSearchId;
+    convoHtml += `
+      <div class="bubble ${isOut ? 'outgoing' : 'incoming'} ${isHit ? 'search-hit' : ''}">
+        <div style="font-size:0.75rem; font-weight:700; color:${isOut ? 'var(--wa-teal-dark)' : '#b45309'}; margin-bottom: 2px;">
+          ${m.from}
+        </div>
+        <div>${m.text}</div>
+        <div class="bubble-meta">
+          <span>Node #${m.id}</span>
+          <span>${m.time} ✓✓</span>
+        </div>
+      </div>
+    `;
+  });
+  convoEl.innerHTML = convoHtml;
+  convoEl.scrollTop = convoEl.scrollHeight;
+}
+
+function renderStackView() {
+  const actions = actionStack.toArray();
+  const bucket = getEl('stack-visual-bucket');
+
+  if (!actions.length) {
+    bucket.innerHTML = '<span style="color: var(--text-sub); font-size: 0.85rem;">Stack is empty (Top = -1). Perform operations to push actions.</span>';
+    return;
+  }
+
+  let html = '';
+  actions.forEach((a, idx) => {
+    const isTop = idx === 0;
+    let label = a.type;
+    let desc = '';
+    if (a.type === 'ADD_USER') desc = `Added user "${a.name}"`;
+    else if (a.type === 'ADD_EDGE') desc = `Connected ${a.u1} ↔ ${a.u2}`;
+    else if (a.type === 'DEL_EDGE') desc = `Disconnected ${a.u1} ↔ ${a.u2}`;
+    else if (a.type === 'ENQUEUE') desc = `Enqueued Msg #${a.msg.id} (${a.msg.from} ➔ ${a.msg.to})`;
+    else if (a.type === 'DEQUEUE_TO_CHAT') desc = `Processed Msg #${a.msg.id} to chat`;
+    else if (a.type === 'CHAT_ADD_LAST') desc = `Appended Msg #${a.msg.id} to chat`;
+    else if (a.type === 'CHAT_ADD_FIRST') desc = `Prepended Msg #${a.msg.id} to chat`;
+
+    html += `
+      <div class="stack-item ${isTop ? 'top-item' : ''}">
+        <div>
+          <b>${label}</b>: <span style="color:var(--text-sub);">${desc}</span>
+        </div>
+        ${isTop ? '<span class="top-tag">TOP (LIFO)</span>' : '<span style="font-size:0.75rem; color:#94a3b8;">frame #' + (actions.length - 1 - idx) + '</span>'}
+      </div>
+    `;
+  });
+  bucket.innerHTML = html;
+}
+
+// ----------------- SAMPLE DATA LOADER -----------------
+function loadSampleData() {
+  resetPrototype(true);
+
+  // 1. Add Vertices (Users)
+  ['Aarav', 'Riya', 'Kabir', 'Sneha', 'Rohan', 'Priya'].forEach(u => g.addUser(u));
+
+  // 2. Add Undirected Edges (Connections)
+  const connections = [
+    ['Aarav', 'Riya'],
+    ['Aarav', 'Kabir'],
+    ['Riya', 'Kabir'],
+    ['Riya', 'Sneha'],
+    ['Kabir', 'Rohan'],
+    ['Sneha', 'Priya']
+  ];
+  connections.forEach(([u1, u2]) => g.addEdge(u1, u2));
+
+  // 3. Populate Queue
+  const msgs = [
+    { from: 'Aarav', to: 'Riya', text: 'Hey Riya, did you review the Data Structures paper?' },
+    { from: 'Riya', to: 'Aarav', text: 'Yes, Activity 3 prototype is ready for testing!' },
+    { from: 'Kabir', to: 'Rohan', text: 'Please bring the printout for the exhibition.' },
+    { from: 'Rohan', to: 'Kabir', text: 'Printing now, see you at Zeal college!' }
+  ];
+
+  msgs.forEach(m => {
+    const item = { id: ++msgCounter, from: m.from, to: m.to, text: m.text, time: getTimeStr() };
+    q.enqueue(item);
+    recordAction({ type: 'ENQUEUE', msg: item });
+  });
+
+  // 4. Process two messages from Queue into Chat Linked List
+  const m1 = q.dequeue();
+  chatList.addLast(m1);
+  recordAction({ type: 'DEQUEUE_TO_CHAT', msg: m1 });
+
+  const m2 = q.dequeue();
+  chatList.addLast(m2);
+  recordAction({ type: 'DEQUEUE_TO_CHAT', msg: m2 });
+
+  logOp('✅ <b>Sample Dataset Loaded</b>: 6 Users, 6 Graph Edges, 2 Queued Messages, 2 Chat Nodes, and Active Action Stack.', 'O(1)');
+  updateAllUI();
+}
+
+function resetPrototype(silent = false) {
+  g = new Graph();
+  q = new Queue();
+  chatList = new LinkedList();
+  actionStack = new Stack();
+  msgCounter = 100;
+  highlightedPath = [];
+  highlightedSearchId = null;
+
+  if (!silent) logOp('Prototype reset to clean initial state.', 'O(1)');
+  updateAllUI();
+}
+
+// ----------------- EXHIBITION GUIDED DEMO MODE -----------------
+let demoStep = 0;
+const demoSteps = [
+  {
+    title: 'Step 1: Graph Model (Social Connections)',
+    action: () => {
+      loadSampleData();
+      switchTab('panel-graph');
+      uiFindShortestPath();
+    },
+    desc: 'Loaded 6 users into an Adjacency List Graph. Computed BFS shortest path between Aarav and Riya (highlighted in gold).'
+  },
+  {
+    title: 'Step 2: Friend Recommendation (Graph Algorithm)',
+    action: () => {
+      getEl('select-graph-u1').value = 'Aarav';
+      uiSuggestFriends();
+    },
+    desc: 'Analyzed friends-of-friends algorithm to suggest new contacts for Aarav based on common mutual contacts.'
+  },
+  {
+    title: 'Step 3: Message Queue (FIFO Enqueue & Dequeue)',
+    action: () => {
+      switchTab('panel-queue');
+      getEl('select-queue-from').value = 'Aarav';
+      getEl('select-queue-to').value = 'Kabir';
+      getEl('input-queue-text').value = 'Are you ready for the external viva?';
+      uiEnqueue();
+    },
+    desc: 'Enqueued message #105 to the rear of the FIFO Queue in O(1) time.'
+  },
+  {
+    title: 'Step 4: Linked List Delivery & Chat History',
+    action: () => {
+      uiDequeue();
+      switchTab('panel-chat');
+    },
+    desc: 'Dequeued message from FRONT of Queue and inserted it directly into the Chat Linked List at O(1) time.'
+  },
+  {
+    title: 'Step 5: Linear Search in Linked List',
+    action: () => {
+      getEl('input-chat-search').value = 'viva';
+      uiSearchChat();
+    },
+    desc: 'Executed keyword search across chat history nodes, demonstrating O(n) traversal with step counter.'
+  },
+  {
+    title: 'Step 6: Stack LIFO Undo',
+    action: () => {
+      switchTab('panel-undo');
+      uiUndo();
+    },
+    desc: 'Popped top action from Stack to undo the previous operation, demonstrating strict Last-In First-Out (LIFO) reversal.'
+  }
+];
+
+function startGuidedDemo() {
+  demoStep = 0;
+  runNextDemoStep();
+}
+
+function runNextDemoStep() {
+  if (demoStep >= demoSteps.length) {
+    alert('🎉 Exhibition Demo Tour Complete! All 4 Data Structures successfully demonstrated.');
+    return;
+  }
+  const curr = demoSteps[demoStep];
+  curr.action();
+  const proceed = confirm(`[${curr.title}]\n\n${curr.desc}\n\nClick OK for Next Step, or Cancel to explore.`);
+  if (proceed) {
+    demoStep++;
+    runNextDemoStep();
+  }
+}
+
+// ----------------- LIVE BENCHMARK -----------------
+function runLiveBenchmark() {
+  const sizes = [1000, 10000, 50000];
+  const results = {};
+  const measure = fn => {
+    const start = performance.now();
+    fn();
+    return (performance.now() - start).toFixed(2);
+  };
+
+  sizes.forEach(n => {
+    // 1. Queue Enqueue & Dequeue
+    const bQueue = new Queue();
+    const tQEnq = measure(() => { for (let i = 0; i < n; i++) bQueue.enqueue(i); });
+    const tQDeq = measure(() => { while (bQueue.dequeue() !== null); });
+
+    // 2. Stack Push & Pop
+    const bStack = new Stack();
+    const tSPush = measure(() => { for (let i = 0; i < n; i++) bStack.push(i); });
+    const tSPop = measure(() => { while (!bStack.isEmpty()) bStack.pop(); });
+
+    // 3. Linked List AddLast & Linear Search
+    const bList = new LinkedList();
+    const tLLAdd = measure(() => { for (let i = 0; i < n; i++) bList.addLast(i); });
+    // Search for worst-case element (end of list)
+    const tLLSearch = measure(() => { bList.search(x => x === n - 1); });
+
+    // 4. Graph Construction & BFS
+    const bGraph = new Graph();
+    const tGraphBuild = measure(() => {
+      for (let i = 0; i < n; i++) bGraph.addUser('u' + i);
+      for (let i = 0; i < n - 1; i++) bGraph.addEdge('u' + i, 'u' + (i + 1));
+    });
+    const tGraphBFS = measure(() => { bGraph.bfs('u0'); });
+
+    results[n] = { tQEnq, tQDeq, tSPush, tSPop, tLLAdd, tLLSearch, tGraphBuild, tGraphBFS };
+  });
+
+  const tbody = getEl('table-benchmark-results').querySelector('tbody');
+  tbody.innerHTML = `
+    <tr><td>Queue Enqueue × n</td><td>O(n) [O(1) per op]</td><td>${results[1000].tQEnq} ms</td><td>${results[10000].tQEnq} ms</td><td>${results[50000].tQEnq} ms</td></tr>
+    <tr><td>Queue Dequeue × n</td><td>O(n) [O(1) per op]</td><td>${results[1000].tQDeq} ms</td><td>${results[10000].tQDeq} ms</td><td>${results[50000].tQDeq} ms</td></tr>
+    <tr><td>Stack Push × n</td><td>O(n) [O(1) per op]</td><td>${results[1000].tSPush} ms</td><td>${results[10000].tSPush} ms</td><td>${results[50000].tSPush} ms</td></tr>
+    <tr><td>Stack Pop × n</td><td>O(n) [O(1) per op]</td><td>${results[1000].tSPop} ms</td><td>${results[10000].tSPop} ms</td><td>${results[50000].tSPop} ms</td></tr>
+    <tr><td>Linked List AddLast × n</td><td>O(n) [O(1) per op]</td><td>${results[1000].tLLAdd} ms</td><td>${results[10000].tLLAdd} ms</td><td>${results[50000].tLLAdd} ms</td></tr>
+    <tr><td>Linked List Search (1 search worst-case)</td><td>O(n)</td><td>${results[1000].tLLSearch} ms</td><td>${results[10000].tLLSearch} ms</td><td>${results[50000].tLLSearch} ms</td></tr>
+    <tr><td>Graph Build (n vertices + edges)</td><td>O(V + E)</td><td>${results[1000].tGraphBuild} ms</td><td>${results[10000].tGraphBuild} ms</td><td>${results[50000].tGraphBuild} ms</td></tr>
+    <tr><td>Graph BFS Traversal</td><td>O(V + E)</td><td>${results[1000].tGraphBFS} ms</td><td>${results[10000].tGraphBFS} ms</td><td>${results[50000].tGraphBFS} ms</td></tr>
+  `;
+  logOp('Benchmark executed across 1,000, 10,000 and 50,000 elements.', 'O(n)');
+}
+
+// ----------------- TAB NAVIGATION -----------------
+function switchTab(targetId) {
+  document.querySelectorAll('.sidebar .nav-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.target === targetId);
+  });
+  document.querySelectorAll('.main-content .panel').forEach(panel => {
+    panel.classList.toggle('active', panel.id === targetId);
+  });
+}
+
+document.querySelectorAll('.sidebar .nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    switchTab(btn.dataset.target);
+  });
+});
+
+// ----------------- INDEXEDDB PERSISTENCE -----------------
+const DB_NAME = 'WhatsApp_DS_Activity3';
+const DB_VERSION = 1;
+let idb = null;
+
+function initIndexedDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains('appState')) {
+        db.createObjectStore('appState', { keyPath: 'key' });
+      }
+    };
+    req.onsuccess = e => {
+      idb = e.target.result;
+      getEl('db-status').textContent = '🗄️ IndexedDB: Connected';
+      resolve(idb);
+    };
+    req.onerror = e => {
+      getEl('db-status').textContent = '⚠️ Memory Storage Only';
+      reject(e);
+    };
+  });
+}
+
+function saveToDatabase() {
+  if (!idb) return;
+  const snapshot = {
+    key: 'state',
+    users: g.users(),
+    edges: g.edges(),
+    queue: q.toArray(),
+    chat: chatList.toArray(),
+    actions: actionStack.items,
+    msgCounter
+  };
+  try {
+    const tx = idb.transaction('appState', 'readwrite');
+    tx.objectStore('appState').put(snapshot);
+  } catch (err) {
+    console.warn('DB write error:', err);
+  }
+}
+
+async function loadFromDatabase() {
+  if (!idb) return;
+  return new Promise(resolve => {
+    const tx = idb.transaction('appState', 'readonly');
+    const req = tx.objectStore('appState').get('state');
+    req.onsuccess = () => {
+      const snap = req.result;
+      if (snap && (snap.users.length || snap.queue.length || snap.chat.length)) {
+        resetPrototype(true);
+        snap.users.forEach(u => g.addUser(u));
+        snap.edges.forEach(([u1, u2]) => g.addEdge(u1, u2));
+        snap.queue.forEach(m => q.enqueue(m));
+        snap.chat.forEach(m => chatList.addLast(m));
+        snap.actions.forEach(a => actionStack.push(a));
+        msgCounter = snap.msgCounter || 100;
+        updateAllUI();
+        logOp(`💾 <b>Restored state from IndexedDB</b>: ${g.users().length} users, ${q.size} queued, ${chatList.size} in chat.`, 'O(1)');
+      } else {
+        loadSampleData();
+      }
+      resolve();
+    };
+    req.onerror = () => {
+      loadSampleData();
+      resolve();
+    };
+  });
+}
+
+// ----------------- BOOTSTRAP INITIALIZATION -----------------
+window.addEventListener('DOMContentLoaded', async () => {
+  try {
+    await initIndexedDB();
+    await loadFromDatabase();
+  } catch (e) {
+    loadSampleData();
+  }
+});
+</script>
+</body>
+</html>
