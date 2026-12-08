@@ -952,23 +952,13 @@ tr.active-op-row {
     <section id="panel-cpp" class="panel">
       <div class="card">
         <div class="card-title">
-          <span>⚡ Live C++ Execution Code (Updates with Your Actions)</span>
+          <span>💻 Full C++17 Data Structures Source (<code>backend/ds_backend.cpp</code>)</span>
           <span class="complexity-tag" id="cpp-mode-badge" style="background:#fef3c7; color:#92400e;">Checking...</span>
         </div>
         <div class="card-subtitle">
-          Automatically reflects every user, connection, queued message, and stack action currently stored in the backend.
+          Complete C++17 implementation of <code>Graph</code>, <code>Queue</code>, <code>Stack</code>, and file database persistence. The live data section updates automatically as you add users, connect contacts, or send messages.
         </div>
-        <pre id="cpp-live-viewer" style="background:#0f172a; color:#86efac; padding:14px; border-radius:8px; overflow:auto; max-height:320px; font-size:0.8rem; line-height:1.45;">// Perform any action to see live C++ calls...</pre>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>💻 Full C++17 Data Structures Source (<code>backend/ds_backend.cpp</code>)</span>
-        </div>
-        <div class="card-subtitle">
-          Complete C++17 implementation of <code>Graph</code>, <code>Queue</code>, <code>Stack</code>, <code>saveToDatabaseFile()</code>, and <code>loadFromDatabaseFile()</code>.
-        </div>
-        <pre id="cpp-code-viewer" style="background:#0f172a; color:#e2e8f0; padding:14px; border-radius:8px; overflow:auto; max-height:420px; font-size:0.8rem; line-height:1.45;">Loading backend/ds_backend.cpp...</pre>
+        <pre id="cpp-code-viewer" style="background:#0f172a; color:#e2e8f0; padding:14px; border-radius:8px; overflow:auto; max-height:520px; font-size:0.8rem; line-height:1.45;">Loading backend/ds_backend.cpp...</pre>
       </div>
     </section>
 
@@ -1360,7 +1350,7 @@ async function loadFileDB() {
       if (snap.opStats) opStats = snap.opStats;
       if (snap.lastOpKey) lastOpKey = snap.lastOpKey;
       updateAllUI();
-      logOp(`💾 <b>Restored from File Database (backend/database.json)</b>: ${g.users().length} users, ${q.size} queued messages.`, 'O(1)');
+      logOp(`💾 <b>Restored from C++ Database (backend/database.cpp)</b>: ${g.users().length} users, ${q.size} queued messages.`, 'O(1)');
       return true;
     }
   } catch (e) {}
@@ -1413,14 +1403,16 @@ function updateBackendBadge() {
     if (badge) { badge.textContent = 'C++17 Connected'; badge.style.background = '#dcfce7'; badge.style.color = '#166534'; }
   } else if (serverDbConnected) {
     if (el) { el.textContent = '⚙️ Engine: Node.js + JS (C++ .exe blocked by Win Security)'; el.style.color = '#0369a1'; }
-    if (dbEl) { dbEl.textContent = '🗄️ File DB: backend/database.json'; dbEl.style.color = '#15803d'; }
-    if (badge) { badge.textContent = 'File DB Connected (JS Engine)'; badge.style.background = '#dcfce7'; badge.style.color = '#166534'; }
+    if (dbEl) { dbEl.textContent = '🗄️ C++ DB: backend/database.cpp'; dbEl.style.color = '#15803d'; }
+    if (badge) { badge.textContent = 'C++ File DB Connected'; badge.style.background = '#dcfce7'; badge.style.color = '#166534'; }
   } else {
     if (el) { el.textContent = '⚙️ Engine: Browser JS (Run start.bat for DB)'; el.style.color = '#b45309'; }
     if (dbEl) { dbEl.textContent = '🗄️ DB: Offline (Memory Only)'; dbEl.style.color = '#b45309'; }
     if (badge) { badge.textContent = 'Offline (Run start.bat)'; badge.style.background = '#fef3c7'; badge.style.color = '#92400e'; }
   }
 }
+
+let cppSourceTemplate = '';
 
 async function checkCppBackend() {
   try {
@@ -1432,15 +1424,13 @@ async function checkCppBackend() {
     updateBackendBadge();
     const codeRes = await fetch('/api/code');
     if (codeRes.ok) {
-      const code = await codeRes.text();
-      if (getEl('cpp-code-viewer')) getEl('cpp-code-viewer').textContent = code;
+      cppSourceTemplate = await codeRes.text();
+      renderCppLiveCode();
     }
   } catch (e) {
     cppConnected = false;
     updateBackendBadge();
-    if (getEl('cpp-code-viewer')) {
-      getEl('cpp-code-viewer').textContent = '// Open via start.bat (http://localhost:3000) to load and execute backend/ds_backend.cpp natively.\n// Source file location: backend/ds_backend.cpp';
-    }
+    renderCppLiveCode();
   }
 }
 
@@ -1458,7 +1448,7 @@ function updateAllUI() {
 }
 
 function renderCppLiveCode() {
-  const el = getEl('cpp-live-viewer');
+  const el = getEl('cpp-code-viewer');
   if (!el) return;
   const escCpp = s => String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
   const users = g.users();
@@ -1466,32 +1456,39 @@ function renderCppLiveCode() {
   const msgs = q.toArray();
   const actions = actionStack.items;
 
-  const lines = [
-    '// ============================================================',
-    '// LIVE C++17 STATE SNAPSHOT (Auto-updated on every action)',
-    '// ============================================================',
-    'Graph g;',
-    ...(users.length ? users.map(u => `g.addUser("${escCpp(u)}");`) : ['// (No users yet)']),
-    ...(edges.length ? edges.map(([a, b]) => `g.addEdge("${escCpp(a)}", "${escCpp(b)}");`) : ['// (No edges yet)']),
-    '',
-    'Queue q;',
+  const liveBlock = [
+    '    // [LIVE_DATA_START] (Auto-updated from live database / UI actions)',
+    ...(users.length ? users.map(u => `    g.addUser("${escCpp(u)}");`) : ['    // (No users yet)']),
+    ...(edges.length ? edges.map(([a, b]) => `    g.addEdge("${escCpp(a)}", "${escCpp(b)}");`) : ['    // (No edges yet)']),
     ...(msgs.length
-      ? msgs.map(m => `q.enqueue({${m.id}, "${escCpp(m.from)}", "${escCpp(m.to)}", "${escCpp(m.text)}", "${escCpp(m.time)}"});`)
-      : ['// (Queue is empty)']),
-    '',
-    'Stack actionStack;',
+      ? msgs.map(m => `    q.enqueue({${m.id}, "${escCpp(m.from)}", "${escCpp(m.to)}", "${escCpp(m.text)}", "${escCpp(m.time)}"});`)
+      : ['    // (Queue is empty)']),
     ...(actions.length
       ? actions.map(a => {
-          if (a.type === 'ADD_USER') return `actionStack.push({"ADD_USER", "${escCpp(a.name)}", "", {}});`;
-          if (a.type === 'ADD_EDGE' || a.type === 'DEL_EDGE') return `actionStack.push({"${a.type}", "${escCpp(a.u1)}", "${escCpp(a.u2)}", {}});`;
+          if (a.type === 'ADD_USER') return `    actionStack.push({"ADD_USER", "${escCpp(a.name)}", "", {}});`;
+          if (a.type === 'ADD_EDGE' || a.type === 'DEL_EDGE') return `    actionStack.push({"${a.type}", "${escCpp(a.u1)}", "${escCpp(a.u2)}", {}});`;
           const m = a.msg || { id: 0, from: '', to: '', text: '', time: '' };
-          return `actionStack.push({"${a.type}", "", "", {${m.id}, "${escCpp(m.from)}", "${escCpp(m.to)}", "${escCpp(m.text)}", "${escCpp(m.time)}"}});`;
+          return `    actionStack.push({"${a.type}", "", "", {${m.id}, "${escCpp(m.from)}", "${escCpp(m.to)}", "${escCpp(m.text)}", "${escCpp(m.time)}"}});`;
         })
-      : ['// (Stack is empty)']),
-    '',
-    `// Persisted to: ${cppConnected ? 'backend/database.dat' : (serverDbConnected ? 'backend/database.json' : 'Memory only')}`
-  ];
-  el.textContent = lines.join('\n');
+      : ['    // (Stack is empty)']),
+    `    // Database file: ${cppConnected ? 'backend/database.dat' : (serverDbConnected ? 'backend/database.cpp' : 'Memory only')}`,
+    '    // [LIVE_DATA_END]'
+  ].join('\n');
+
+  if (cppSourceTemplate) {
+    const startTag = '    // [LIVE_DATA_START]';
+    const endTag = '    // [LIVE_DATA_END]';
+    const sIdx = cppSourceTemplate.indexOf(startTag);
+    const eIdx = cppSourceTemplate.indexOf(endTag);
+    if (sIdx !== -1 && eIdx !== -1) {
+      el.textContent = cppSourceTemplate.slice(0, sIdx) + liveBlock + cppSourceTemplate.slice(eIdx + endTag.length);
+      return;
+    }
+    el.textContent = cppSourceTemplate;
+    return;
+  }
+
+  el.textContent = '// Open via start.bat (http://localhost:3000) to load backend/ds_backend.cpp.\n\n' + liveBlock;
 }
 
 // ----------------- Graph Actions -----------------
@@ -1725,45 +1722,7 @@ async function uiSearchQueue() {
   renderQueueView();
   renderComplexityReference();
   renderBestDSAnalyzer();
-  renderCppLiveCode();
   saveFileDB();
-}
-
-function renderCppLiveCode() {
-  const el = getEl('cpp-live-viewer');
-  if (!el) return;
-  const escCpp = s => String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
-  const users = g.users();
-  const edges = g.edges();
-  const msgs = q.toArray();
-  const actions = actionStack.items;
-
-  const lines = [
-    '// ============================================================',
-    '// LIVE C++17 STATE SNAPSHOT (Auto-updated on every action)',
-    '// ============================================================',
-    'Graph g;',
-    ...(users.length ? users.map(u => `g.addUser("${escCpp(u)}");`) : ['// (No users yet)']),
-    ...(edges.length ? edges.map(([a, b]) => `g.addEdge("${escCpp(a)}", "${escCpp(b)}");`) : ['// (No edges yet)']),
-    '',
-    'Queue q;',
-    ...(msgs.length
-      ? msgs.map(m => `q.enqueue({${m.id}, "${escCpp(m.from)}", "${escCpp(m.to)}", "${escCpp(m.text)}", "${escCpp(m.time)}"});`)
-      : ['// (Queue is empty)']),
-    '',
-    'Stack actionStack;',
-    ...(actions.length
-      ? actions.map(a => {
-          if (a.type === 'ADD_USER') return `actionStack.push({"ADD_USER", "${escCpp(a.name)}", "", {}});`;
-          if (a.type === 'ADD_EDGE' || a.type === 'DEL_EDGE') return `actionStack.push({"${a.type}", "${escCpp(a.u1)}", "${escCpp(a.u2)}", {}});`;
-          const m = a.msg || { id: 0, from: '', to: '', text: '', time: '' };
-          return `actionStack.push({"${a.type}", "", "", {${m.id}, "${escCpp(m.from)}", "${escCpp(m.to)}", "${escCpp(m.text)}", "${escCpp(m.time)}"}});`;
-        })
-      : ['// (Stack is empty)']),
-    '',
-    `// Persisted to: ${cppConnected ? 'backend/database.dat' : (serverDbConnected ? 'backend/database.json' : 'Memory only')}`
-  ];
-  el.textContent = lines.join('\n');
 }
 
 // ----------------- Stack Actions (Undo) -----------------
@@ -1827,45 +1786,7 @@ async function uiPeekStack() {
   }
   renderComplexityReference();
   renderBestDSAnalyzer();
-  renderCppLiveCode();
   saveFileDB();
-}
-
-function renderCppLiveCode() {
-  const el = getEl('cpp-live-viewer');
-  if (!el) return;
-  const escCpp = s => String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
-  const users = g.users();
-  const edges = g.edges();
-  const msgs = q.toArray();
-  const actions = actionStack.items;
-
-  const lines = [
-    '// ============================================================',
-    '// LIVE C++17 STATE SNAPSHOT (Auto-updated on every action)',
-    '// ============================================================',
-    'Graph g;',
-    ...(users.length ? users.map(u => `g.addUser("${escCpp(u)}");`) : ['// (No users yet)']),
-    ...(edges.length ? edges.map(([a, b]) => `g.addEdge("${escCpp(a)}", "${escCpp(b)}");`) : ['// (No edges yet)']),
-    '',
-    'Queue q;',
-    ...(msgs.length
-      ? msgs.map(m => `q.enqueue({${m.id}, "${escCpp(m.from)}", "${escCpp(m.to)}", "${escCpp(m.text)}", "${escCpp(m.time)}"});`)
-      : ['// (Queue is empty)']),
-    '',
-    'Stack actionStack;',
-    ...(actions.length
-      ? actions.map(a => {
-          if (a.type === 'ADD_USER') return `actionStack.push({"ADD_USER", "${escCpp(a.name)}", "", {}});`;
-          if (a.type === 'ADD_EDGE' || a.type === 'DEL_EDGE') return `actionStack.push({"${a.type}", "${escCpp(a.u1)}", "${escCpp(a.u2)}", {}});`;
-          const m = a.msg || { id: 0, from: '', to: '', text: '', time: '' };
-          return `actionStack.push({"${a.type}", "", "", {${m.id}, "${escCpp(m.from)}", "${escCpp(m.to)}", "${escCpp(m.text)}", "${escCpp(m.time)}"}});`;
-        })
-      : ['// (Stack is empty)']),
-    '',
-    `// Persisted to: ${cppConnected ? 'backend/database.dat' : (serverDbConnected ? 'backend/database.json' : 'Memory only')}`
-  ];
-  el.textContent = lines.join('\n');
 }
 
 // ----------------- RENDER FUNCTIONS -----------------
