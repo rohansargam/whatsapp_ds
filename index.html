@@ -14,12 +14,12 @@
   --card-bg: #ffffff;
   --text-main: #111b21;
   --text-sub: #54656f;
-  --border: #e9edef;
+  --border: #e5e9ec;
   --accent-gold: #ffb703;
   --accent-blue: #0284c7;
   --danger: #ef4444;
-  --shadow: 0 2px 8px rgba(11, 20, 26, 0.08);
-  --radius: 10px;
+  --shadow: 0 4px 14px rgba(11, 20, 26, 0.05);
+  --radius: 14px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,17 +30,18 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Header & Banner */
 .top-header {
-  background-color: var(--wa-teal-dark);
+  background: linear-gradient(135deg, #064e46 0%, #008069 100%);
   color: #fff;
-  padding: 12px 24px;
+  padding: 14px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  box-shadow: 0 2px 10px rgba(7, 94, 84, 0.22);
 }
 .brand-title {
   display: flex;
@@ -49,16 +50,8 @@ body {
 }
 .brand-title h1 {
   font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-}
-.brand-badge {
-  background: rgba(255,255,255,0.18);
-  font-size: 0.75rem;
-  padding: 3px 8px;
-  border-radius: 12px;
-  text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 700;
+  letter-spacing: -0.2px;
 }
 .header-actions {
   display: flex;
@@ -69,99 +62,114 @@ body {
 /* Operation Log Banner */
 #op-log {
   background: #ffffff;
-  border-left: 6px solid var(--wa-green);
-  padding: 10px 20px;
-  margin: 12px 20px 0 20px;
-  border-radius: 8px;
-  font-size: 0.9rem;
+  border: 1px solid rgba(37, 211, 102, 0.28);
+  border-left: 5px solid var(--wa-green);
+  padding: 11px 18px;
+  margin: 14px 20px 0 20px;
+  border-radius: 10px;
+  font-size: 0.89rem;
   box-shadow: var(--shadow);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
 #op-log .log-text { font-weight: 500; color: var(--text-main); }
 #op-log .complexity-tag {
-  background: var(--wa-light-green);
+  background: #ecfdf5;
   color: var(--wa-teal-dark);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 20px;
-  border: 1px solid #b7e4a8;
+  border: 1px solid #a7f3d0;
+  white-space: nowrap;
 }
 
 /* Layout */
 .layout {
   display: flex;
   flex: 1;
-  padding: 14px 20px 20px 20px;
+  padding: 16px 20px 24px 20px;
   gap: 18px;
-  max-width: 1600px;
+  max-width: 1520px;
   margin: 0 auto;
   width: 100%;
 }
 
 /* Sidebar Nav */
 .sidebar {
-  width: 250px;
+  width: 266px;
   background: var(--card-bg);
   border-radius: var(--radius);
-  padding: 14px 10px;
+  padding: 18px 12px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   box-shadow: var(--shadow);
+  border: 1px solid rgba(17, 27, 33, 0.06);
+  min-height: calc(100vh - 158px);
   height: fit-content;
+  position: sticky;
+  top: 16px;
 }
 .sidebar-title {
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.76rem;
+  font-weight: 800;
   text-transform: uppercase;
-  color: var(--text-sub);
-  padding: 6px 12px;
-  letter-spacing: 0.5px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #075e54 0%, #008069 100%);
+  padding: 10px 14px;
+  border-radius: 10px;
+  letter-spacing: 0.8px;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(7, 94, 84, 0.2);
+  margin-bottom: 6px;
 }
 .nav-btn {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 11px 14px;
+  padding: 13px 14px;
   border: none;
   background: transparent;
   color: var(--text-main);
-  border-radius: 8px;
+  border-radius: 11px;
   font-size: 0.92rem;
   font-weight: 500;
   cursor: pointer;
   text-align: left;
-  transition: all 0.15s ease;
+  transition: all 0.16s ease;
 }
-.nav-btn:hover { background: #f0f2f5; color: var(--wa-teal); }
+.nav-btn:hover { background: #f2f5f7; color: var(--wa-teal); transform: translateX(2px); }
 .nav-btn.active {
-  background: var(--wa-teal);
+  background: linear-gradient(135deg, #008069 0%, #0a9278 100%);
   color: #ffffff;
   font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 128, 105, 0.26);
 }
 .nav-btn span.badge {
   margin-left: auto;
-  background: rgba(0,0,0,0.08);
-  font-size: 0.75rem;
-  padding: 2px 7px;
-  border-radius: 10px;
+  background: #eef2f5;
+  color: var(--text-sub);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 12px;
 }
 .nav-btn.active span.badge {
-  background: rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.24);
   color: #fff;
 }
 .sidebar-foot {
-  margin-top: 20px;
-  border-top: 1px solid var(--border);
-  padding-top: 12px;
-  font-size: 0.75rem;
+  margin-top: auto;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  padding: 12px;
+  font-size: 0.76rem;
   color: var(--text-sub);
-  line-height: 1.4;
-  padding-left: 10px;
-  padding-right: 10px;
+  line-height: 1.55;
 }
 
 /* Main Content Panels */
@@ -170,24 +178,27 @@ body {
   min-width: 0;
 }
 .panel { display: none; }
-.panel.active { display: block; animation: fadeIn 0.2s ease-in-out; }
+.panel.active { display: block; animation: fadeIn 0.2s ease-out; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
 /* Cards & Components */
 .card {
   background: var(--card-bg);
   border-radius: var(--radius);
-  padding: 18px 20px;
+  padding: 20px 22px;
   box-shadow: var(--shadow);
+  border: 1px solid rgba(17, 27, 33, 0.05);
   margin-bottom: 16px;
 }
 .card-title {
-  font-size: 1.1rem;
+  font-size: 1.08rem;
+  font-weight: 700;
   color: var(--wa-teal-dark);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
 }
 .card-subtitle {
   font-size: 0.85rem;
@@ -205,22 +216,64 @@ body {
   padding: 14px 16px;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+  border: 1px solid rgba(17, 27, 33, 0.05);
   border-top: 4px solid var(--wa-teal);
-  text-align: center;
+  text-align: left;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(11, 20, 26, 0.09); }
+.stat-card:nth-child(2) { border-top-color: #0284c7; }
+.stat-card:nth-child(3) { border-top-color: #f59e0b; }
+.stat-card:nth-child(4) { border-top-color: #ec4899; }
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  background: #ecfdf5;
+  flex-shrink: 0;
+}
+.stat-card:nth-child(2) .stat-icon { background: #e0f2fe; }
+.stat-card:nth-child(3) .stat-icon { background: #fef3c7; }
+.stat-card:nth-child(4) .stat-icon { background: #fce7f3; }
+.stat-info { min-width: 0; }
 .stat-card b {
   display: block;
-  font-size: 1.8rem;
-  color: var(--wa-teal-dark);
+  font-size: 1.65rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
   margin-bottom: 2px;
 }
 .stat-card span {
-  font-size: 0.82rem;
+  display: block;
+  font-size: 0.74rem;
   color: var(--text-sub);
   text-transform: uppercase;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.4px;
 }
+.stat-sub {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--wa-teal-dark);
+  background: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-top: 5px;
+}
+.stat-card:nth-child(2) .stat-sub { color: #0369a1; }
+.stat-card:nth-child(3) .stat-sub { color: #92400e; }
+.stat-card:nth-child(4) .stat-sub { color: #9d174d; }
 
 /* Forms & Buttons */
 .form-row {
@@ -230,53 +283,54 @@ body {
   margin-bottom: 12px;
 }
 input, select {
-  padding: 9px 12px;
-  border: 1px solid #c7d2d6;
-  border-radius: 7px;
+  padding: 10px 13px;
+  border: 1px solid #d1d9de;
+  border-radius: 9px;
   font-size: 0.9rem;
   background: #ffffff;
   color: var(--text-main);
   outline: none;
   flex: 1;
   min-width: 140px;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 input:focus, select:focus {
   border-color: var(--wa-teal);
-  box-shadow: 0 0 0 2px rgba(0, 128, 105, 0.15);
+  box-shadow: 0 0 0 3px rgba(0, 128, 105, 0.14);
 }
 .btn {
   background: var(--wa-teal);
   color: #ffffff;
   border: none;
-  padding: 9px 16px;
-  border-radius: 7px;
-  font-size: 0.9rem;
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: background 0.15s;
+  transition: background 0.15s, transform 0.12s, box-shadow 0.15s;
 }
-.btn:hover { background: var(--wa-teal-dark); }
-.btn.btn-sec { background: #4b5563; }
-.btn.btn-sec:hover { background: #374151; }
+.btn:hover { background: var(--wa-teal-dark); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn.btn-sec { background: #475569; }
+.btn.btn-sec:hover { background: #334155; }
 .btn.btn-danger { background: var(--danger); }
 .btn.btn-danger:hover { background: #dc2626; }
 .btn.btn-accent { background: #d97706; }
 .btn.btn-accent:hover { background: #b45309; }
-.btn.btn-green { background: #15803d; }
-.btn.btn-green:hover { background: #166534; }
+.btn.btn-green { background: #16a34a; }
+.btn.btn-green:hover { background: #15803d; }
 
 /* Visual Data Structure Displays */
 .ds-container {
-  background: #f7f9fa;
-  border: 1px dashed #cbd5e1;
-  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
   padding: 14px;
   margin-top: 10px;
-  min-height: 120px;
+  min-height: 116px;
 }
 
 /* Queue Flow Display */
@@ -289,16 +343,19 @@ input:focus, select:focus {
 }
 .queue-node {
   background: #ffffff;
-  border: 2px solid var(--wa-teal);
-  border-radius: 8px;
+  border: 1.5px solid var(--wa-teal);
+  border-top: 4px solid var(--wa-teal);
+  border-radius: 10px;
   padding: 10px 14px;
-  min-width: 180px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+  min-width: 185px;
+  box-shadow: 0 3px 10px rgba(11, 20, 26, 0.06);
   position: relative;
-  transition: transform 0.2s;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
+.queue-node:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(11, 20, 26, 0.1); }
 .queue-node.front {
   border-color: #f59e0b;
+  border-top-color: #f59e0b;
   background: #fffbeb;
 }
 .queue-node .q-meta {
@@ -318,12 +375,13 @@ input:focus, select:focus {
   text-overflow: ellipsis;
 }
 .pointer-pill {
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 0.78rem;
+  padding: 7px 13px;
+  border-radius: 10px;
+  font-size: 0.76rem;
   font-weight: 700;
   text-align: center;
   flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(11, 20, 26, 0.06);
 }
 .front-pill { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
 .rear-pill { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
@@ -380,15 +438,17 @@ input:focus, select:focus {
 
 /* Chat bubble realistic UI */
 .chat-window {
-  background: #efeae2;
-  border-radius: 8px;
+  background-color: #efeae2;
+  background-image: radial-gradient(rgba(17, 27, 33, 0.06) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border-radius: 12px;
   padding: 16px;
-  max-height: 320px;
+  max-height: 330px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  border: 1px solid #d1d7db;
+  border: 1px solid #d5dce0;
 }
 .bubble {
   max-width: 75%;
@@ -432,35 +492,44 @@ input:focus, select:focus {
 }
 .stack-item {
   background: #ffffff;
-  border: 2px solid #94a3b8;
-  border-radius: 6px;
-  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-left: 5px solid #64748b;
+  border-radius: 9px;
+  padding: 11px 14px;
   font-size: 0.88rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  transition: all 0.2s;
+  gap: 10px;
+  box-shadow: 0 2px 5px rgba(11, 20, 26, 0.04);
+  transition: all 0.16s ease;
 }
+.stack-item:hover { transform: translateX(2px); }
 .stack-item.top-item {
-  border-color: #d97706;
+  border-color: #fcd34d;
+  border-left: 5px solid #d97706;
   background: #fffbeb;
   font-weight: 600;
+  box-shadow: 0 3px 10px rgba(217, 119, 6, 0.12);
 }
 .stack-item .top-tag {
   background: #d97706;
   color: #fff;
   font-size: 0.7rem;
-  padding: 2px 6px;
-  border-radius: 4px;
+  padding: 3px 8px;
+  border-radius: 12px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 /* SVG Graph Display */
 .graph-svg-wrap {
   width: 100%;
-  border-radius: 8px;
-  background: #ffffff;
-  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: #fafcfb;
+  background-image: radial-gradient(rgba(0, 128, 105, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1px solid #d8e2e0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -469,20 +538,64 @@ svg { width: 100%; height: auto; max-height: 360px; }
 line.graph-edge { stroke: #cbd5e1; stroke-width: 2.5; }
 line.graph-edge.highlight { stroke: #eab308; stroke-width: 5; stroke-dasharray: 4; animation: dash 1s linear infinite; }
 @keyframes dash { to { stroke-dashoffset: -8; } }
-circle.graph-node { fill: var(--wa-teal); stroke: #ffffff; stroke-width: 3.5; cursor: pointer; transition: fill 0.2s; }
-circle.graph-node.active-path { fill: #eab308; }
+circle.graph-node { fill: url(#waNodeGrad); stroke: #ffffff; stroke-width: 3.5; cursor: pointer; transition: transform 0.16s ease, filter 0.16s ease; filter: url(#nodeShadow); }
+circle.graph-node.active-path { fill: url(#waPathGrad); }
+circle.graph-node.selected-node { stroke: #0f172a; stroke-width: 3.5; }
+g.graph-node-group { cursor: pointer; }
+g.graph-node-group:hover circle.graph-node { filter: brightness(1.08) url(#nodeShadow); }
 text.node-label { fill: #ffffff; font-weight: 700; font-size: 13px; text-anchor: middle; pointer-events: none; }
-text.node-sub { fill: var(--text-main); font-size: 12px; font-weight: 600; text-anchor: middle; }
+text.node-sub { fill: var(--text-main); font-size: 12px; font-weight: 600; text-anchor: middle; pointer-events: none; }
+.neighbor-chip {
+  display: inline-block;
+  background: #ecfdf5;
+  color: var(--wa-teal-dark);
+  border: 1px solid #a7f3d0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin: 2px 3px 2px 0;
+}
+.graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  color: var(--text-sub);
+  align-items: center;
+}
+.graph-info-pill {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: var(--wa-teal-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
 
 /* Table styling */
 table.ds-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   margin-top: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
 }
 table.ds-table th, table.ds-table td {
-  padding: 9px 12px;
+  padding: 10px 13px;
   border-bottom: 1px solid var(--border);
   text-align: left;
 }
@@ -490,8 +603,60 @@ table.ds-table th {
   background: var(--wa-teal-dark);
   color: #ffffff;
   font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.2px;
 }
 table.ds-table tr:nth-child(even) { background: #f8fafc; }
+table.ds-table tbody tr:hover { background: #f1f5f9; }
+
+/* Dashboard Quick Command Hero */
+.dash-hero {
+  background: linear-gradient(135deg, #075e54 0%, #008069 60%, #0d9488 100%);
+  color: #ffffff;
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: 0 6px 20px rgba(7, 94, 84, 0.22);
+}
+.dash-hero-title {
+  font-size: 1.18rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.28);
+  display: inline-block;
+}
+.dash-quick-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn-glass {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 9px 14px;
+  border-radius: 9px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.12s;
+  backdrop-filter: blur(4px);
+}
+.btn-glass:hover { background: rgba(255, 255, 255, 0.26); transform: translateY(-1px); }
 
 /* Demo Mode Box */
 .demo-banner {
@@ -601,6 +766,7 @@ tr.active-op-row {
   .layout { flex-direction: column; }
   .sidebar {
     width: 100%;
+    min-height: auto;
     position: sticky;
     top: 0;
     z-index: 20;
@@ -643,6 +809,9 @@ tr.active-op-row {
   }
   .header-actions .btn:first-child { grid-column: 1 / -1; justify-content: center; }
   .header-actions .btn { justify-content: center; font-size: 0.84rem; padding: 9px 10px; }
+  .dash-hero { padding: 14px; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .dash-quick-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-glass { text-align: center; justify-content: center; }
 
   #op-log {
     margin: 10px 10px 0 10px;
@@ -687,8 +856,7 @@ tr.active-op-row {
   <div class="brand-title">
     <span style="font-size: 1.6rem;">💬</span>
     <div>
-      <h1>WhatsApp: Data Structure Analysis <span class="brand-badge">Activity 3 Prototype</span></h1>
-      <small style="opacity: 0.8; font-size: 0.76rem;">S.Y. B.Tech Computer Engineering | Zeal College of Engineering & Research</small>
+      <h1>WhatsApp: Data Structure Analysis</h1>
     </div>
   </div>
   <div class="header-actions">
@@ -727,9 +895,7 @@ tr.active-op-row {
     </button>
 
     <div class="sidebar-foot">
-      <b>Project Theme:</b> "From Data Structure to Real-World Application"<br>
-      <b>Platform:</b> WhatsApp Concept<br>
-      <span id="backend-status" style="display:inline-block; margin-top: 6px; color: #b45309; font-weight:600;">⚙️ Engine: Checking C++...</span><br>
+      <span id="backend-status" style="display:inline-block; color: #b45309; font-weight:600;">⚙️ Engine: Checking C++...</span><br>
       <span id="db-status" style="display:inline-block; margin-top: 4px; color: #b45309; font-weight:600;">🗄️ C++ DB: Checking...</span>
     </div>
   </aside>
@@ -739,28 +905,46 @@ tr.active-op-row {
 
     <!-- 1. DASHBOARD PANEL -->
     <section id="panel-dash" class="panel active">
-      <!-- Exhibition Banner -->
-      <div class="demo-banner">
-        <div>
-          <h3 style="font-size: 1.15rem; margin-bottom: 4px;">🎯 College Exhibition Walkthrough Mode</h3>
-          <p style="font-size: 0.85rem; opacity: 0.9;">Run a step-by-step automated demonstration of all 3 data structures (Graph, Queue, Stack) for external evaluators.</p>
-        </div>
-        <button class="btn btn-accent" style="color: #fff; font-weight: 700;" onclick="startGuidedDemo()">Start Guided Tour</button>
-      </div>
-
       <!-- Quick Metrics -->
-      <div class="grid-4" id="stat-widgets" style="margin-bottom: 16px;">
-        <div class="stat-card"><b id="st-users">0</b><span>Vertices (Users)</span></div>
-        <div class="stat-card"><b id="st-edges">0</b><span>Edges (Connections)</span></div>
-        <div class="stat-card"><b id="st-queue">0</b><span>Queue Waiting (FIFO)</span></div>
-        <div class="stat-card"><b id="st-stack">0</b><span>Stack Depth (LIFO)</span></div>
+      <div class="grid-4" id="stat-widgets" style="margin-bottom: 18px;">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-info">
+            <b id="st-users">0</b>
+            <span>Vertices (Users)</span>
+            <div class="stat-sub">Graph · O(1)</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔗</div>
+          <div class="stat-info">
+            <b id="st-edges">0</b>
+            <span>Edges (Connections)</span>
+            <div class="stat-sub">Graph · O(V+E)</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📨</div>
+          <div class="stat-info">
+            <b id="st-queue">0</b>
+            <span>Queue Waiting (FIFO)</span>
+            <div class="stat-sub">Queue · O(1)</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">↩️</div>
+          <div class="stat-info">
+            <b id="st-stack">0</b>
+            <span>Stack Depth (LIFO)</span>
+            <div class="stat-sub">Stack · O(1)</div>
+          </div>
+        </div>
       </div>
 
       <!-- Mapping Summary Table -->
-      <div class="card">
+      <div class="card" style="padding: 24px 24px 26px 24px;">
         <div class="card-title">
-          <span>📋 Data Structure to WhatsApp Feature Mapping</span>
-          <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-sub);">Academic Mapping (Activity 2 & 3)</span>
+          <span>📋 Data Structure Mapping</span>
         </div>
         <div style="overflow-x: auto;">
           <table class="ds-table">
@@ -799,39 +983,14 @@ tr.active-op-row {
           </table>
         </div>
       </div>
-
-      <!-- Architecture Flow -->
-      <div class="card">
-        <div class="card-title">🏗️ End-to-End System Pipeline</div>
-        <div class="card-subtitle">How user actions flow across the manually implemented Data Structure classes:</div>
-        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-          <div style="flex:1; min-width: 160px; background:#f1f5f9; padding: 12px; border-radius: 8px; border-left: 4px solid var(--wa-teal);">
-            <b>1. Graph Verification</b><br>
-            <small style="color:var(--text-sub);">Before sending, verifies sender & recipient have an edge in the Graph adjacency list.</small>
-          </div>
-          <span style="font-size: 1.5rem; color: #94a3b8;">→</span>
-          <div style="flex:1; min-width: 160px; background:#f1f5f9; padding: 12px; border-radius: 8px; border-left: 4px solid #f59e0b;">
-            <b>2. Queue (FIFO) &amp; Chat View</b><br>
-            <small style="color:var(--text-sub);">Messages are enqueued at Rear (O(1)), viewed/searched in order, and dequeued from Front (O(1)) in FIFO order.</small>
-          </div>
-          <span style="font-size: 1.5rem; color: #94a3b8;">⇄</span>
-          <div style="flex:1; min-width: 160px; background:#f1f5f9; padding: 12px; border-radius: 8px; border-left: 4px solid #ec4899;">
-            <b>3. Stack Undo (LIFO)</b><br>
-            <small style="color:var(--text-sub);">Every operation pushes a delta into the Stack. Pressing Undo pops and reverses it.</small>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- 2. GRAPH: CONTACTS & CONNECTIONS -->
     <section id="panel-graph" class="panel">
       <div class="card">
         <div class="card-title">
-          <span>👥 Feature 1: Contacts & Connections Network</span>
-          <span class="complexity-tag" style="background:#e0f2fe; color:#0369a1;">Data Structure: Undirected Graph</span>
-        </div>
-        <div class="card-subtitle">
-          Adjacency List Representation: Each user is a vertex ($V$), and every relationship is an undirected edge ($E$).
+          <span>👥 Contacts & Connections</span>
+          <span class="complexity-tag" style="background:#e0f2fe; color:#0369a1;">Graph</span>
         </div>
 
         <div class="grid-2">
@@ -869,13 +1028,18 @@ tr.active-op-row {
 
           <!-- SVG Visualizer -->
           <div>
-            <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--wa-teal-dark);">Interactive Graph Visualization</h4>
+            <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--wa-teal-dark);">Interactive Graph Network</h4>
             <div class="graph-svg-wrap">
               <div id="graph-canvas-container" style="width: 100%;"></div>
             </div>
-            <p style="font-size: 0.78rem; color: var(--text-sub); margin-top: 6px;">
-              💡 <b>BFS Shortest Path</b> is highlighted in gold dashes. Vertices show contact initials and degree.
-            </p>
+            <div id="graph-node-info"></div>
+            <div class="graph-legend">
+              <span><b style="color:var(--wa-teal);">●</b> User Vertex</span>
+              <span><b style="color:#94a3b8;">──</b> Connection (Edge)</span>
+              <span><b style="color:#eab308;">- -</b> BFS Shortest Path</span>
+              <span><b style="color:#0f172a;">①</b> Degree Badge</span>
+              <span style="margin-left:auto; font-style:italic;">Click any user node to inspect</span>
+            </div>
           </div>
         </div>
       </div>
@@ -885,11 +1049,8 @@ tr.active-op-row {
     <section id="panel-queue" class="panel">
       <div class="card">
         <div class="card-title">
-          <span>📨 Feature 2: Message Queue &amp; Conversation View</span>
-          <span class="complexity-tag" style="background:#fef3c7; color:#92400e;">Data Structure: Queue (FIFO)</span>
-        </div>
-        <div class="card-subtitle">
-          Single FIFO Queue managing message sending, sequential chat display, keyword search, and ordered processing.
+          <span>📨 Message Queue &amp; Conversation</span>
+          <span class="complexity-tag" style="background:#fef3c7; color:#92400e;">Queue (FIFO)</span>
         </div>
 
         <div class="form-row">
@@ -921,12 +1082,6 @@ tr.active-op-row {
         <div class="chat-window" id="chat-conversation-box">
           <span style="color: var(--text-sub); font-size: 0.85rem; align-self: center;">No messages in queue. Enqueue a message above to see it here.</span>
         </div>
-
-        <div style="margin-top: 14px; font-size: 0.82rem; color: var(--text-sub); line-height: 1.5;">
-          • <b>Enqueue (O(1)):</b> Creates a new node at <code>tail</code> (REAR) after verifying sender &amp; receiver are connected in the Graph.<br>
-          • <b>Dequeue (O(1)):</b> Processes and removes the oldest message from <code>head</code> (FRONT) following strict FIFO order.<br>
-          • <b>Search (O(n)):</b> Traverses queue nodes from <code>head</code> to <code>tail</code> to highlight matching messages.
-        </div>
       </div>
     </section>
 
@@ -934,11 +1089,8 @@ tr.active-op-row {
     <section id="panel-undo" class="panel">
       <div class="card">
         <div class="card-title">
-          <span>↩️ Feature 3: Recent Actions &amp; Undo Operation</span>
-          <span class="complexity-tag" style="background:#fce7f3; color:#9d174d;">Data Structure: Stack (LIFO)</span>
-        </div>
-        <div class="card-subtitle">
-          Last-In, First-Out (LIFO) structure. Every mutation in the system pushes an undo delta. Clicking "Undo" pops and reverts the most recent action.
+          <span>↩️ Recent Actions &amp; Undo</span>
+          <span class="complexity-tag" style="background:#fce7f3; color:#9d174d;">Stack (LIFO)</span>
         </div>
 
         <div class="form-row">
@@ -962,11 +1114,8 @@ tr.active-op-row {
       <!-- Best Data Structure Analyzer Card -->
       <div class="card" id="best-ds-analyzer">
         <div class="card-title">
-          <span>🏆 Best Data Structure Analyzer (Live Verdict)</span>
+          <span>🏆 Best Data Structure Analyzer</span>
           <span class="complexity-tag" id="best-ds-tag" style="background:#fef3c7; color:#92400e;">Auto-Evaluating</span>
-        </div>
-        <div class="card-subtitle">
-          Evaluates all 4 data structures in real time based on your executed operations, Big-O efficiency, memory overhead, and measured runtime.
         </div>
         <div id="best-ds-content"></div>
       </div>
@@ -975,10 +1124,7 @@ tr.active-op-row {
       <div class="card">
         <div class="card-title">
           <span>📚 Live Time & Space Complexity Reference</span>
-          <span class="complexity-tag" style="background:#e0f2fe; color:#0369a1;">Updates on Every Operation</span>
-        </div>
-        <div class="card-subtitle">
-          Tracks real call counts, measured execution times (μs / ms), and live space footprint (V, E, n) as you use the prototype.
+          <span class="complexity-tag" style="background:#e0f2fe; color:#0369a1;">Live</span>
         </div>
         <div style="overflow-x: auto;">
           <table class="ds-table" id="table-complexity-ref">
@@ -1801,6 +1947,14 @@ function renderStatsAndBadges() {
   getEl('stack-count').textContent = actionStack.size;
 }
 
+let selectedGraphUser = null;
+
+function selectGraphNode(u) {
+  selectedGraphUser = u;
+  if (getEl('select-graph-u1')) getEl('select-graph-u1').value = u;
+  renderGraphSVG();
+}
+
 function renderAdjacencyTable() {
   const users = g.users();
   if (!users.length) {
@@ -1810,10 +1964,13 @@ function renderAdjacencyTable() {
   let html = '<thead><tr><th>Vertex (User)</th><th>Degree</th><th>Neighbors [Adjacency Set]</th></tr></thead><tbody>';
   users.forEach(u => {
     const n = Array.from(g.adj.get(u));
+    const chips = n.length
+      ? n.map(nb => `<span class="neighbor-chip">${nb}</span>`).join('')
+      : '<i style="color:#94a3b8;">None</i>';
     html += `<tr>
       <td><b>${u}</b></td>
-      <td><span style="background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:600;">${n.length}</span></td>
-      <td>${n.length ? n.join(', ') : '<i style="color:#94a3b8;">None</i>'}</td>
+      <td><span style="background:#e2e8f0; padding:2px 8px; border-radius:10px; font-weight:700; font-size:0.78rem;">${n.length}</span></td>
+      <td>${chips}</td>
     </tr>`;
   });
   html += '</tbody>';
@@ -1823,12 +1980,14 @@ function renderAdjacencyTable() {
 function renderGraphSVG() {
   const users = g.users();
   const container = getEl('graph-canvas-container');
+  const infoEl = getEl('graph-node-info');
   if (!users.length) {
     container.innerHTML = '<p style="text-align:center; padding:30px; color:var(--text-sub);">No users yet. Add users to draw the graph.</p>';
+    if (infoEl) infoEl.innerHTML = '';
     return;
   }
 
-  const W = 460, H = 320, cx = W / 2, cy = H / 2, radius = 115;
+  const W = 460, H = 330, cx = W / 2, cy = H / 2, radius = 114;
   const pos = {};
   users.forEach((u, i) => {
     const angle = (2 * Math.PI * i / users.length) - Math.PI / 2;
@@ -1846,7 +2005,20 @@ function renderGraphSVG() {
     return false;
   };
 
-  let svg = `<svg viewBox="0 0 ${W} ${H}">`;
+  let svg = `<svg viewBox="0 0 ${W} ${H}">
+    <defs>
+      <linearGradient id="waNodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#00a884"/>
+        <stop offset="100%" stop-color="#075e54"/>
+      </linearGradient>
+      <linearGradient id="waPathGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fbbf24"/>
+        <stop offset="100%" stop-color="#d97706"/>
+      </linearGradient>
+      <filter id="nodeShadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#075e54" flood-opacity="0.22"/>
+      </filter>
+    </defs>`;
 
   // Draw Edges
   g.edges().forEach(([u1, u2]) => {
@@ -1854,21 +2026,39 @@ function renderGraphSVG() {
     svg += `<line class="graph-edge ${hl ? 'highlight' : ''}" x1="${pos[u1].x}" y1="${pos[u1].y}" x2="${pos[u2].x}" y2="${pos[u2].y}" />`;
   });
 
-  // Draw Vertices
+  // Draw Vertices with Degree Badges
   users.forEach(u => {
     const inPath = highlightedPath.includes(u);
+    const isSel = selectedGraphUser === u;
+    const deg = g.adj.get(u).size;
     const p = pos[u];
     svg += `
-      <g>
-        <circle class="graph-node ${inPath ? 'active-path' : ''}" cx="${p.x}" cy="${p.y}" r="22" onclick="alert('User: ${u} | Degree: ${g.adj.get(u).size}')" />
+      <g class="graph-node-group" onclick="selectGraphNode('${u.replace(/'/g, "\\'")}')">
+        <circle class="graph-node ${inPath ? 'active-path' : ''} ${isSel ? 'selected-node' : ''}" cx="${p.x}" cy="${p.y}" r="24" />
         <text class="node-label" x="${p.x}" y="${p.y + 5}">${u.charAt(0).toUpperCase()}</text>
-        <text class="node-sub" x="${p.x}" y="${p.y + 36}">${u}</text>
+        <circle cx="${p.x + 17}" cy="${p.y - 17}" r="9" fill="#0f172a" stroke="#fff" stroke-width="2" />
+        <text x="${p.x + 17}" y="${p.y - 13.5}" fill="#fff" font-size="9.5" font-weight="700" text-anchor="middle">${deg}</text>
+        <text class="node-sub" x="${p.x}" y="${p.y + 40}">${u}</text>
       </g>
     `;
   });
 
   svg += '</svg>';
   container.innerHTML = svg;
+
+  if (infoEl) {
+    if (selectedGraphUser && g.adj.has(selectedGraphUser)) {
+      const neighbors = Array.from(g.adj.get(selectedGraphUser));
+      infoEl.innerHTML = `
+        <div class="graph-info-pill">
+          <span>👤 Selected: <b>${selectedGraphUser}</b> (Degree: <b>${neighbors.length}</b>)</span>
+          <span>Connections: <b>${neighbors.length ? neighbors.join(', ') : 'None'}</b></span>
+        </div>
+      `;
+    } else {
+      infoEl.innerHTML = '';
+    }
+  }
 }
 
 function renderQueueView() {
