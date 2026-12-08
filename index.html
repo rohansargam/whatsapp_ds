@@ -537,7 +537,7 @@ table.ds-table tr:nth-child(even) { background: #f8fafc; }
 }
 .ds-score-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 12px;
   margin-bottom: 10px;
 }
@@ -587,10 +587,96 @@ tr.active-op-row {
   color: #64748b;
 }
 
+/* Tablet (681px - 1024px) */
+@media (max-width: 1024px) {
+  .top-header { padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+  .layout { padding: 12px 14px 18px 14px; gap: 14px; }
+  #op-log { margin: 10px 14px 0 14px; padding: 10px 14px; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Mobile & Small Tablets (<= 900px) */
 @media (max-width: 900px) {
   .layout { flex-direction: column; }
-  .sidebar { width: 100%; }
-  .grid-2, .grid-3, .grid-4, .ds-score-grid { grid-template-columns: 1fr; }
+  .sidebar {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 8px 10px;
+    border-radius: 10px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px;
+    scrollbar-width: none;
+  }
+  .sidebar::-webkit-scrollbar { display: none; }
+  .sidebar-title, .sidebar-foot { display: none; }
+  .nav-btn {
+    white-space: nowrap;
+    flex: 0 0 auto;
+    padding: 9px 12px;
+    font-size: 0.85rem;
+    gap: 6px;
+  }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+/* Mobile Phones (<= 640px) */
+@media (max-width: 640px) {
+  .top-header {
+    padding: 10px 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .brand-title h1 { font-size: 1.05rem; line-height: 1.25; }
+  .brand-badge { display: inline-block; margin-top: 2px; font-size: 0.68rem; }
+  .header-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .header-actions .btn:first-child { grid-column: 1 / -1; justify-content: center; }
+  .header-actions .btn { justify-content: center; font-size: 0.84rem; padding: 9px 10px; }
+
+  #op-log {
+    margin: 10px 10px 0 10px;
+    padding: 10px 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.84rem;
+  }
+  .layout { padding: 10px; gap: 10px; }
+  .card { padding: 14px; margin-bottom: 12px; }
+  .card-title { flex-direction: column; align-items: flex-start; gap: 6px; font-size: 1rem; }
+  .demo-banner { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px; }
+  .demo-banner .btn { width: 100%; justify-content: center; }
+
+  .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ds-score-grid { grid-template-columns: 1fr; gap: 10px; }
+  .stat-card { padding: 10px 8px; }
+  .stat-card b { font-size: 1.4rem; }
+  .stat-card span { font-size: 0.72rem; }
+
+  .form-row { flex-direction: column; gap: 8px; }
+  .form-row > span { display: none; }
+  input, select {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 42px;
+    font-size: 16px;
+  }
+  .form-row .btn { width: 100%; min-height: 42px; justify-content: center; }
+
+  .bubble { max-width: 90%; }
+  .queue-node { min-width: 155px; }
+  .best-ds-hero { padding: 14px; }
 }
 </style>
 </head>
