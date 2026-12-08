@@ -639,9 +639,6 @@ tr.active-op-row {
     <button class="nav-btn" data-target="panel-perf">
       <span>📊</span> 4. Big-O Benchmark
     </button>
-    <button class="nav-btn" data-target="panel-cpp">
-      <span>💻</span> 5. C++ Backend Code
-    </button>
 
     <div class="sidebar-foot">
       <b>Project Theme:</b> "From Data Structure to Real-World Application"<br>
@@ -874,39 +871,8 @@ tr.active-op-row {
       </div>
     </section>
 
-    <!-- 6. BENCHMARK & COMPLEXITY -->
+    <!-- 4. BENCHMARK & COMPLEXITY -->
     <section id="panel-perf" class="panel">
-      <div class="card">
-        <div class="card-title">
-          <span>📊 Live Performance Analysis & Big-O Verification</span>
-          <span class="complexity-tag" style="background:#dcfce7; color:#166534;">Empirical Testing</span>
-        </div>
-        <div class="card-subtitle">
-          Runs batch operations directly on our pure JavaScript classes with varying input size <i>n</i> to demonstrate Big-O growth curves.
-        </div>
-
-        <div class="form-row">
-          <button class="btn btn-green" onclick="runLiveBenchmark()">🚀 Run Benchmark (n = 1,000, 10,000, 50,000)</button>
-        </div>
-
-        <div style="overflow-x: auto; margin-top: 12px;">
-          <table class="ds-table" id="table-benchmark-results">
-            <thead>
-              <tr>
-                <th>Data Structure & Operation</th>
-                <th>Theoretical Big-O</th>
-                <th>n = 1,000</th>
-                <th>n = 10,000</th>
-                <th>n = 50,000</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td colspan="5" style="text-align:center; color: var(--text-sub);">Click "Run Benchmark" to execute live empirical tests.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
       <!-- Best Data Structure Analyzer Card -->
       <div class="card" id="best-ds-analyzer">
         <div class="card-title">
@@ -945,20 +911,6 @@ tr.active-op-row {
             <tbody></tbody>
           </table>
         </div>
-      </div>
-    </section>
-
-    <!-- 5. C++ BACKEND CODE VIEWER -->
-    <section id="panel-cpp" class="panel">
-      <div class="card">
-        <div class="card-title">
-          <span>💻 Full C++17 Data Structures Source (<code>backend/ds_backend.cpp</code>)</span>
-          <span class="complexity-tag" id="cpp-mode-badge" style="background:#fef3c7; color:#92400e;">Checking...</span>
-        </div>
-        <div class="card-subtitle">
-          Complete C++17 implementation of <code>Graph</code>, <code>Queue</code>, <code>Stack</code>, and file database persistence. The live data section updates automatically as you add users, connect contacts, or send messages.
-        </div>
-        <pre id="cpp-code-viewer" style="background:#0f172a; color:#e2e8f0; padding:14px; border-radius:8px; overflow:auto; max-height:520px; font-size:0.8rem; line-height:1.45;">Loading backend/ds_backend.cpp...</pre>
       </div>
     </section>
 
@@ -1396,23 +1348,17 @@ async function sendCpp(cmd, opKey) {
 function updateBackendBadge() {
   const el = getEl('backend-status');
   const dbEl = getEl('db-status');
-  const badge = getEl('cpp-mode-badge');
   if (cppConnected) {
     if (el) { el.textContent = '⚙️ Engine: C++17 Backend (Active)'; el.style.color = '#15803d'; }
     if (dbEl) { dbEl.textContent = '🗄️ C++ DB: backend/database.dat'; dbEl.style.color = '#15803d'; }
-    if (badge) { badge.textContent = 'C++17 Connected'; badge.style.background = '#dcfce7'; badge.style.color = '#166534'; }
   } else if (serverDbConnected) {
     if (el) { el.textContent = '⚙️ Engine: Node.js + JS (C++ .exe blocked by Win Security)'; el.style.color = '#0369a1'; }
     if (dbEl) { dbEl.textContent = '🗄️ C++ DB: backend/database.cpp'; dbEl.style.color = '#15803d'; }
-    if (badge) { badge.textContent = 'C++ File DB Connected'; badge.style.background = '#dcfce7'; badge.style.color = '#166534'; }
   } else {
     if (el) { el.textContent = '⚙️ Engine: Browser JS (Run start.bat for DB)'; el.style.color = '#b45309'; }
     if (dbEl) { dbEl.textContent = '🗄️ DB: Offline (Memory Only)'; dbEl.style.color = '#b45309'; }
-    if (badge) { badge.textContent = 'Offline (Run start.bat)'; badge.style.background = '#fef3c7'; badge.style.color = '#92400e'; }
   }
 }
-
-let cppSourceTemplate = '';
 
 async function checkCppBackend() {
   try {
@@ -1422,15 +1368,9 @@ async function checkCppBackend() {
     cppConnected = !!st.cppReady;
     serverDbConnected = true;
     updateBackendBadge();
-    const codeRes = await fetch('/api/code');
-    if (codeRes.ok) {
-      cppSourceTemplate = await codeRes.text();
-      renderCppLiveCode();
-    }
   } catch (e) {
     cppConnected = false;
     updateBackendBadge();
-    renderCppLiveCode();
   }
 }
 
@@ -1443,52 +1383,7 @@ function updateAllUI() {
   renderStackView();
   renderComplexityReference();
   renderBestDSAnalyzer();
-  renderCppLiveCode();
   saveFileDB();
-}
-
-function renderCppLiveCode() {
-  const el = getEl('cpp-code-viewer');
-  if (!el) return;
-  const escCpp = s => String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
-  const users = g.users();
-  const edges = g.edges();
-  const msgs = q.toArray();
-  const actions = actionStack.items;
-
-  const liveBlock = [
-    '    // [LIVE_DATA_START] (Auto-updated from live database / UI actions)',
-    ...(users.length ? users.map(u => `    g.addUser("${escCpp(u)}");`) : ['    // (No users yet)']),
-    ...(edges.length ? edges.map(([a, b]) => `    g.addEdge("${escCpp(a)}", "${escCpp(b)}");`) : ['    // (No edges yet)']),
-    ...(msgs.length
-      ? msgs.map(m => `    q.enqueue({${m.id}, "${escCpp(m.from)}", "${escCpp(m.to)}", "${escCpp(m.text)}", "${escCpp(m.time)}"});`)
-      : ['    // (Queue is empty)']),
-    ...(actions.length
-      ? actions.map(a => {
-          if (a.type === 'ADD_USER') return `    actionStack.push({"ADD_USER", "${escCpp(a.name)}", "", {}});`;
-          if (a.type === 'ADD_EDGE' || a.type === 'DEL_EDGE') return `    actionStack.push({"${a.type}", "${escCpp(a.u1)}", "${escCpp(a.u2)}", {}});`;
-          const m = a.msg || { id: 0, from: '', to: '', text: '', time: '' };
-          return `    actionStack.push({"${a.type}", "", "", {${m.id}, "${escCpp(m.from)}", "${escCpp(m.to)}", "${escCpp(m.text)}", "${escCpp(m.time)}"}});`;
-        })
-      : ['    // (Stack is empty)']),
-    `    // Database file: ${cppConnected ? 'backend/database.dat' : (serverDbConnected ? 'backend/database.cpp' : 'Memory only')}`,
-    '    // [LIVE_DATA_END]'
-  ].join('\n');
-
-  if (cppSourceTemplate) {
-    const startTag = '    // [LIVE_DATA_START]';
-    const endTag = '    // [LIVE_DATA_END]';
-    const sIdx = cppSourceTemplate.indexOf(startTag);
-    const eIdx = cppSourceTemplate.indexOf(endTag);
-    if (sIdx !== -1 && eIdx !== -1) {
-      el.textContent = cppSourceTemplate.slice(0, sIdx) + liveBlock + cppSourceTemplate.slice(eIdx + endTag.length);
-      return;
-    }
-    el.textContent = cppSourceTemplate;
-    return;
-  }
-
-  el.textContent = '// Open via start.bat (http://localhost:3000) to load backend/ds_backend.cpp.\n\n' + liveBlock;
 }
 
 // ----------------- Graph Actions -----------------
@@ -2129,77 +2024,6 @@ function runNextDemoStep() {
   }
 }
 
-// ----------------- LIVE BENCHMARK -----------------
-async function runLiveBenchmark() {
-  const sizes = [1000, 10000, 50000];
-  let results = {};
-  let sourceLabel = 'JavaScript';
-
-  if (cppConnected) {
-    const r = await sendCpp('BENCHMARK');
-    if (r && r.benchmark) {
-      sizes.forEach(n => {
-        const b = r.benchmark[String(n)];
-        results[n] = {
-          tQEnq: Number(b.tQEnq).toFixed(2),
-          tQDeq: Number(b.tQDeq).toFixed(2),
-          tQSearch: Number(b.tQSearch).toFixed(2),
-          tSPush: Number(b.tSPush).toFixed(2),
-          tSPop: Number(b.tSPop).toFixed(2),
-          tGraphBuild: Number(b.tGraphBuild).toFixed(2),
-          tGraphBFS: Number(b.tGraphBFS).toFixed(2)
-        };
-      });
-      sourceLabel = 'C++17 Native';
-    }
-  }
-
-  if (sourceLabel === 'JavaScript') {
-    const measure = fn => {
-      const start = performance.now();
-      fn();
-      return (performance.now() - start).toFixed(2);
-    };
-
-    sizes.forEach(n => {
-      // 1. Queue Enqueue, Dequeue & Linear Search
-      const bQueue = new Queue();
-      const tQEnq = measure(() => { for (let i = 0; i < n; i++) bQueue.enqueue(i); });
-      const tQSearch = measure(() => { bQueue.search(x => x === n - 1); });
-      const tQDeq = measure(() => { while (bQueue.dequeue() !== null); });
-
-      // 2. Stack Push & Pop
-      const bStack = new Stack();
-      const tSPush = measure(() => { for (let i = 0; i < n; i++) bStack.push(i); });
-      const tSPop = measure(() => { while (!bStack.isEmpty()) bStack.pop(); });
-
-      // 3. Graph Construction & BFS
-      const bGraph = new Graph();
-      const tGraphBuild = measure(() => {
-        for (let i = 0; i < n; i++) bGraph.addUser('u' + i);
-        for (let i = 0; i < n - 1; i++) bGraph.addEdge('u' + i, 'u' + (i + 1));
-      });
-      const tGraphBFS = measure(() => { bGraph.bfs('u0'); });
-
-      results[n] = { tQEnq, tQDeq, tQSearch, tSPush, tSPop, tGraphBuild, tGraphBFS };
-    });
-  }
-
-  const tbody = getEl('table-benchmark-results').querySelector('tbody');
-  tbody.innerHTML = `
-    <tr><td>Queue Enqueue × n</td><td>O(n) [O(1) per op]</td><td>${results[1000].tQEnq} ms</td><td>${results[10000].tQEnq} ms</td><td>${results[50000].tQEnq} ms</td></tr>
-    <tr><td>Queue Dequeue × n</td><td>O(n) [O(1) per op]</td><td>${results[1000].tQDeq} ms</td><td>${results[10000].tQDeq} ms</td><td>${results[50000].tQDeq} ms</td></tr>
-    <tr><td>Queue Search (1 search worst-case)</td><td>O(n)</td><td>${results[1000].tQSearch} ms</td><td>${results[10000].tQSearch} ms</td><td>${results[50000].tQSearch} ms</td></tr>
-    <tr><td>Stack Push × n</td><td>O(n) [O(1) per op]</td><td>${results[1000].tSPush} ms</td><td>${results[10000].tSPush} ms</td><td>${results[50000].tSPush} ms</td></tr>
-    <tr><td>Stack Pop × n</td><td>O(n) [O(1) per op]</td><td>${results[1000].tSPop} ms</td><td>${results[10000].tSPop} ms</td><td>${results[50000].tSPop} ms</td></tr>
-    <tr><td>Graph Build (n vertices + edges)</td><td>O(V + E)</td><td>${results[1000].tGraphBuild} ms</td><td>${results[10000].tGraphBuild} ms</td><td>${results[50000].tGraphBuild} ms</td></tr>
-    <tr><td>Graph BFS Traversal</td><td>O(V + E)</td><td>${results[1000].tGraphBFS} ms</td><td>${results[10000].tGraphBFS} ms</td><td>${results[50000].tGraphBFS} ms</td></tr>
-  `;
-  lastBenchResults = results;
-  renderBestDSAnalyzer();
-  logOp('Benchmark executed across 1,000, 10,000 and 50,000 elements. Best Data Structure verdict updated.', 'O(n)');
-}
-
 // ----------------- LIVE COMPLEXITY & BEST DS ANALYZER -----------------
 function renderComplexityReference() {
   const tbody = getEl('table-complexity-ref')?.querySelector('tbody');
@@ -2248,11 +2072,11 @@ function renderBestDSAnalyzer() {
     return acc + COMPLEXITY_DEFS.filter(d => d.ds === name).reduce((s, d) => s + (opStats[d.key]?.calls || 0), 0);
   }, 0);
 
-  if (totalSessionCalls === 0 && !lastBenchResults) {
+  if (totalSessionCalls === 0) {
     if (tag) tag.textContent = 'Waiting for Data';
     container.innerHTML = `
       <div style="text-align:center; padding: 22px 16px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:var(--text-sub); font-size:0.9rem;">
-        No data or operations yet. Perform operations in <b>Contacts</b>, <b>Message Queue &amp; Chat</b>, or <b>Undo</b> — or click <b>🚀 Run Benchmark</b> above — to evaluate and rank the best Data Structure.
+        No data or operations yet. Perform operations in <b>Contacts</b>, <b>Message Queue &amp; Chat</b>, or <b>Undo</b> to evaluate and rank the best Data Structure.
       </div>
     `;
     return;
@@ -2299,14 +2123,6 @@ function renderBestDSAnalyzer() {
 
     // If benchmark was run at n = 50,000, factor in real measured batch throughput!
     let benchNote = 'Live session ops';
-    if (lastBenchResults && lastBenchResults[50000]) {
-      const r50 = lastBenchResults[50000];
-      const benchMs = name === 'Stack' ? (parseFloat(r50.tSPush) + parseFloat(r50.tSPop))
-        : name === 'Queue' ? (parseFloat(r50.tQEnq) + parseFloat(r50.tQDeq) + parseFloat(r50.tQSearch))
-        : (parseFloat(r50.tGraphBuild) + parseFloat(r50.tGraphBFS));
-      speedPts = Math.max(1, 10 - Math.min(9, benchMs / 25));
-      benchNote = `50k bench: ${benchMs.toFixed(1)} ms`;
-    }
 
     const totalScore = Math.min(99, Math.round(o1Ratio * 65 + spacePts + speedPts));
     scores[name] = { totalScore, calls, o1Ratio: Math.round(o1Ratio * 100), avgMs, benchNote };
@@ -2317,9 +2133,7 @@ function renderBestDSAnalyzer() {
   if (tag) tag.textContent = `🏆 Best Overall: ${best}`;
 
   const totalCalls = dsNames.reduce((acc, n) => acc + scores[n].calls, 0);
-  const verdictReason = lastBenchResults
-    ? `Scored #1 across ${totalCalls} live operations and the 50,000-element empirical benchmark (${scores[best].benchNote}).`
-    : `Scored #1 across ${totalCalls} live session operations with ${scores[best].o1Ratio}% O(1) operations and lowest memory overhead.`;
+  const verdictReason = `Scored #1 across ${totalCalls} live session operations with ${scores[best].o1Ratio}% O(1) operations and lowest memory overhead.`;
 
   const cardsHtml = ranked.map((name, idx) => {
     const p = dsProfiles[name];
