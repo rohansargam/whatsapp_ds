@@ -513,10 +513,84 @@ table.ds-table tr:nth-child(even) { background: #f8fafc; }
   margin-top: 12px;
 }
 
+/* Live Complexity & Best DS Analyzer */
+.best-ds-hero {
+  background: linear-gradient(135deg, #075e54 0%, #008069 100%);
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.best-ds-hero .winner-badge {
+  background: #ffb703;
+  color: #111b21;
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.ds-score-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.ds-score-card {
+  background: #f8fafc;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  transition: all 0.2s;
+}
+.ds-score-card.winner {
+  border-color: #ffb703;
+  background: #fffbeb;
+  box-shadow: 0 2px 8px rgba(255, 183, 3, 0.2);
+}
+.ds-score-bar-bg {
+  height: 7px;
+  background: #e2e8f0;
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 8px 0 6px 0;
+}
+.ds-score-bar-fill {
+  height: 100%;
+  background: var(--wa-teal);
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+.ds-score-card.winner .ds-score-bar-fill {
+  background: #d97706;
+}
+tr.active-op-row {
+  background: #fef9c3 !important;
+  font-weight: 600;
+}
+.live-pill {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: #dcfce7;
+  color: #166534;
+}
+.live-pill.idle {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
 @media (max-width: 900px) {
   .layout { flex-direction: column; }
   .sidebar { width: 100%; }
-  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .grid-4, .ds-score-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -557,22 +631,23 @@ table.ds-table tr:nth-child(even) { background: #f8fafc; }
       <span>👥</span> 1. Contacts (Graph) <span class="badge" id="badge-users">0</span>
     </button>
     <button class="nav-btn" data-target="panel-queue">
-      <span>📨</span> 2. Msg Queue (Queue) <span class="badge" id="badge-queue">0</span>
-    </button>
-    <button class="nav-btn" data-target="panel-chat">
-      <span>💬</span> 3. Chat History (List) <span class="badge" id="badge-chat">0</span>
+      <span>📨</span> 2. Message Queue &amp; Chat (Queue) <span class="badge" id="badge-queue">0</span>
     </button>
     <button class="nav-btn" data-target="panel-undo">
-      <span>↩️</span> 4. Actions / Undo (Stack) <span class="badge" id="badge-stack">0</span>
+      <span>↩️</span> 3. Actions / Undo (Stack) <span class="badge" id="badge-stack">0</span>
     </button>
     <button class="nav-btn" data-target="panel-perf">
-      <span>📊</span> 5. Big-O Benchmark
+      <span>📊</span> 4. Big-O Benchmark
+    </button>
+    <button class="nav-btn" data-target="panel-cpp">
+      <span>💻</span> 5. C++ Backend Code
     </button>
 
     <div class="sidebar-foot">
       <b>Project Theme:</b> "From Data Structure to Real-World Application"<br>
       <b>Platform:</b> WhatsApp Concept<br>
-      <span id="db-status" style="display:inline-block; margin-top: 6px; color: var(--wa-teal); font-weight:600;">🗄️ IndexedDB: Connected</span>
+      <span id="backend-status" style="display:inline-block; margin-top: 6px; color: #b45309; font-weight:600;">⚙️ Engine: Checking C++...</span><br>
+      <span id="db-status" style="display:inline-block; margin-top: 4px; color: #b45309; font-weight:600;">🗄️ C++ DB: Checking...</span>
     </div>
   </aside>
 
@@ -585,7 +660,7 @@ table.ds-table tr:nth-child(even) { background: #f8fafc; }
       <div class="demo-banner">
         <div>
           <h3 style="font-size: 1.15rem; margin-bottom: 4px;">🎯 College Exhibition Walkthrough Mode</h3>
-          <p style="font-size: 0.85rem; opacity: 0.9;">Run a step-by-step automated demonstration of all 4 data structures for external evaluators.</p>
+          <p style="font-size: 0.85rem; opacity: 0.9;">Run a step-by-step automated demonstration of all 3 data structures (Graph, Queue, Stack) for external evaluators.</p>
         </div>
         <button class="btn btn-accent" style="color: #fff; font-weight: 700;" onclick="startGuidedDemo()">Start Guided Tour</button>
       </div>
@@ -624,21 +699,14 @@ table.ds-table tr:nth-child(even) { background: #f8fafc; }
                 <td>O(1) add edge, O(V + E) BFS traversal</td>
               </tr>
               <tr>
-                <td><b>2. Message Processing</b></td>
+                <td><b>2. Message Queue &amp; Chat</b></td>
                 <td><span class="badge" style="background:#fef3c7; color:#92400e; padding:3px 8px; border-radius:4px; font-weight:600;">Queue</span></td>
-                <td>Singly Linked Nodes with Head (Front) & Tail (Rear)</td>
-                <td>Enqueue (send message), Dequeue (process message)</td>
-                <td>O(1) Enqueue, O(1) Dequeue (FIFO)</td>
+                <td>Linked Nodes with Head (Front) &amp; Tail (Rear) Pointers</td>
+                <td>Enqueue (send), Dequeue (process FIFO), Keyword Search</td>
+                <td>O(1) Enqueue/Dequeue, O(n) Search</td>
               </tr>
               <tr>
-                <td><b>3. Chat History</b></td>
-                <td><span class="badge" style="background:#dcfce7; color:#166534; padding:3px 8px; border-radius:4px; font-weight:600;">Linked List</span></td>
-                <td>Singly Linked List with Head & Tail Pointers</td>
-                <td>Insert at End, Insert at Start, Keyword Search</td>
-                <td>O(1) insertion at ends, O(n) linear search</td>
-              </tr>
-              <tr>
-                <td><b>4. Recent Actions / Undo</b></td>
+                <td><b>3. Recent Actions / Undo</b></td>
                 <td><span class="badge" style="background:#fce7f3; color:#9d174d; padding:3px 8px; border-radius:4px; font-weight:600;">Stack</span></td>
                 <td>LIFO Array with Top Pointer</td>
                 <td>Push action, Pop (Undo last action), Peek</td>
@@ -660,17 +728,12 @@ table.ds-table tr:nth-child(even) { background: #f8fafc; }
           </div>
           <span style="font-size: 1.5rem; color: #94a3b8;">→</span>
           <div style="flex:1; min-width: 160px; background:#f1f5f9; padding: 12px; border-radius: 8px; border-left: 4px solid #f59e0b;">
-            <b>2. Queue Enqueue (FIFO)</b><br>
-            <small style="color:var(--text-sub);">Pending message is appended to the rear of the Queue. Guaranteed sequential order.</small>
-          </div>
-          <span style="font-size: 1.5rem; color: #94a3b8;">→</span>
-          <div style="flex:1; min-width: 160px; background:#f1f5f9; padding: 12px; border-radius: 8px; border-left: 4px solid #10b981;">
-            <b>3. Dequeue → Chat List</b><br>
-            <small style="color:var(--text-sub);">Message is processed from Queue front and appended to Linked List chat nodes.</small>
+            <b>2. Queue (FIFO) &amp; Chat View</b><br>
+            <small style="color:var(--text-sub);">Messages are enqueued at Rear (O(1)), viewed/searched in order, and dequeued from Front (O(1)) in FIFO order.</small>
           </div>
           <span style="font-size: 1.5rem; color: #94a3b8;">⇄</span>
           <div style="flex:1; min-width: 160px; background:#f1f5f9; padding: 12px; border-radius: 8px; border-left: 4px solid #ec4899;">
-            <b>4. Stack Undo (LIFO)</b><br>
+            <b>3. Stack Undo (LIFO)</b><br>
             <small style="color:var(--text-sub);">Every operation pushes a delta into the Stack. Pressing Undo pops and reverses it.</small>
           </div>
         </div>
@@ -735,15 +798,15 @@ table.ds-table tr:nth-child(even) { background: #f8fafc; }
       </div>
     </section>
 
-    <!-- 3. QUEUE: MESSAGE PROCESSING -->
+    <!-- 2. QUEUE: MESSAGE PROCESSING & CHAT -->
     <section id="panel-queue" class="panel">
       <div class="card">
         <div class="card-title">
-          <span>📨 Feature 2: Asynchronous Message Processing Pipeline</span>
+          <span>📨 Feature 2: Message Queue &amp; Conversation View</span>
           <span class="complexity-tag" style="background:#fef3c7; color:#92400e;">Data Structure: Queue (FIFO)</span>
         </div>
         <div class="card-subtitle">
-          Realizes First-In, First-Out (FIFO) delivery order. Ensures messages sent first are processed and delivered first.
+          Single FIFO Queue managing message sending, sequential chat display, keyword search, and ordered processing.
         </div>
 
         <div class="form-row">
@@ -751,12 +814,17 @@ table.ds-table tr:nth-child(even) { background: #f8fafc; }
           <span style="align-self: center; font-weight: bold; color: var(--text-sub);">➔</span>
           <select id="select-queue-to" style="max-width: 160px;"></select>
           <input type="text" id="input-queue-text" placeholder="Type message payload..." style="flex: 2;">
-          <button class="btn" onclick="uiEnqueue()">Enqueue (Send)</button>
-          <button class="btn btn-accent" onclick="uiDequeue()">Dequeue (Process Next)</button>
+          <button class="btn" onclick="uiEnqueue()">Enqueue (Send - O(1))</button>
+          <button class="btn btn-accent" onclick="uiDequeue()">Dequeue (Process Next - O(1))</button>
         </div>
 
-        <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--wa-teal-dark); margin-top: 16px;">
-          Live Queue Structure (<span id="queue-count">0</span> waiting messages)
+        <div class="form-row" style="margin-top: 8px;">
+          <input type="text" id="input-queue-search" placeholder="Search keyword in queued messages...">
+          <button class="btn btn-sec" onclick="uiSearchQueue()">🔍 Search Queue Nodes (O(n))</button>
+        </div>
+
+        <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--wa-teal-dark); margin-top: 14px;">
+          Live Queue Structure (<span id="queue-count">0</span> messages)
         </h4>
         <div class="ds-container">
           <div class="queue-strip" id="queue-visual-strip">
@@ -764,70 +832,26 @@ table.ds-table tr:nth-child(even) { background: #f8fafc; }
           </div>
         </div>
 
+        <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--wa-teal-dark); margin-top: 16px;">
+          Rendered Conversation View (FIFO Order)
+        </h4>
+        <div class="chat-window" id="chat-conversation-box">
+          <span style="color: var(--text-sub); font-size: 0.85rem; align-self: center;">No messages in queue. Enqueue a message above to see it here.</span>
+        </div>
+
         <div style="margin-top: 14px; font-size: 0.82rem; color: var(--text-sub); line-height: 1.5;">
-          • <b>Enqueue Operation:</b> Creates a new node and points the current `tail.next` to it, advancing `tail`. Complexity: <b>O(1)</b>.<br>
-          • <b>Dequeue Operation:</b> Pops `head` node, advances `head = head.next`, and transfers payload to the Chat Linked List. Complexity: <b>O(1)</b>.
+          • <b>Enqueue (O(1)):</b> Creates a new node at <code>tail</code> (REAR) after verifying sender &amp; receiver are connected in the Graph.<br>
+          • <b>Dequeue (O(1)):</b> Processes and removes the oldest message from <code>head</code> (FRONT) following strict FIFO order.<br>
+          • <b>Search (O(n)):</b> Traverses queue nodes from <code>head</code> to <code>tail</code> to highlight matching messages.
         </div>
       </div>
     </section>
 
-    <!-- 4. LINKED LIST: CHAT HISTORY -->
-    <section id="panel-chat" class="panel">
-      <div class="card">
-        <div class="card-title">
-          <span>💬 Feature 3: Sequential Chat History</span>
-          <span class="complexity-tag" style="background:#dcfce7; color:#166534;">Data Structure: Singly Linked List</span>
-        </div>
-        <div class="card-subtitle">
-          Each message is an explicit node containing data and a pointer to the next message node. Supports sequential rendering and keyword search.
-        </div>
-
-        <div class="grid-2">
-          <!-- Controls & Visual List -->
-          <div>
-            <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--wa-teal-dark);">Direct Node Operations</h4>
-            <div class="form-row">
-              <select id="select-chat-from" style="max-width: 140px;"></select>
-              <select id="select-chat-to" style="max-width: 140px;"></select>
-              <input type="text" id="input-chat-text" placeholder="Direct message payload...">
-            </div>
-            <div class="form-row">
-              <button class="btn" onclick="uiChatAdd('last')">Append (addLast - O(1))</button>
-              <button class="btn btn-sec" onclick="uiChatAdd('first')">Prepend (addFirst - O(1))</button>
-            </div>
-
-            <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--wa-teal-dark); margin-top: 14px;">Linear Search Demonstration</h4>
-            <div class="form-row">
-              <input type="text" id="input-chat-search" placeholder="Enter keyword to search in nodes...">
-              <button class="btn btn-accent" onclick="uiSearchChat()">Search Nodes (O(n))</button>
-            </div>
-
-            <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--wa-teal-dark); margin-top: 14px;">
-              Linked List Memory / Node Chain Representation (<span id="chat-count">0</span> nodes)
-            </h4>
-            <div class="ds-container">
-              <div class="ll-chain" id="ll-visual-chain">
-                <span style="color: var(--text-sub); font-size: 0.85rem;">Linked list is empty (HEAD = NULL).</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Realistic Chat Window -->
-          <div>
-            <h4 style="font-size: 0.9rem; margin-bottom: 8px; color: var(--wa-teal-dark);">Rendered Conversation View</h4>
-            <div class="chat-window" id="chat-conversation-box">
-              <span style="color: var(--text-sub); font-size: 0.85rem; align-self: center;">No messages delivered yet. Process from the Queue or add above.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. STACK: RECENT ACTIONS / UNDO -->
+    <!-- 3. STACK: RECENT ACTIONS / UNDO -->
     <section id="panel-undo" class="panel">
       <div class="card">
         <div class="card-title">
-          <span>↩️ Feature 4: Recent Actions & Undo Operation</span>
+          <span>↩️ Feature 3: Recent Actions &amp; Undo Operation</span>
           <span class="complexity-tag" style="background:#fce7f3; color:#9d174d;">Data Structure: Stack (LIFO)</span>
         </div>
         <div class="card-subtitle">
@@ -858,7 +882,7 @@ table.ds-table tr:nth-child(even) { background: #f8fafc; }
           <span class="complexity-tag" style="background:#dcfce7; color:#166534;">Empirical Testing</span>
         </div>
         <div class="card-subtitle">
-          Runs batch operations directly on our pure JavaScript classes with varying input size $n$ to demonstrate Big-O growth curves.
+          Runs batch operations directly on our pure JavaScript classes with varying input size <i>n</i> to demonstrate Big-O growth curves.
         </div>
 
         <div class="form-row">
@@ -883,32 +907,68 @@ table.ds-table tr:nth-child(even) { background: #f8fafc; }
         </div>
       </div>
 
-      <!-- Complexity Reference Card -->
+      <!-- Best Data Structure Analyzer Card -->
+      <div class="card" id="best-ds-analyzer">
+        <div class="card-title">
+          <span>🏆 Best Data Structure Analyzer (Live Verdict)</span>
+          <span class="complexity-tag" id="best-ds-tag" style="background:#fef3c7; color:#92400e;">Auto-Evaluating</span>
+        </div>
+        <div class="card-subtitle">
+          Evaluates all 4 data structures in real time based on your executed operations, Big-O efficiency, memory overhead, and measured runtime.
+        </div>
+        <div id="best-ds-content"></div>
+      </div>
+
+      <!-- Live Complexity Reference Card -->
       <div class="card">
-        <div class="card-title">📚 Comprehensive Time & Space Complexity Reference</div>
+        <div class="card-title">
+          <span>📚 Live Time & Space Complexity Reference</span>
+          <span class="complexity-tag" style="background:#e0f2fe; color:#0369a1;">Updates on Every Operation</span>
+        </div>
+        <div class="card-subtitle">
+          Tracks real call counts, measured execution times (μs / ms), and live space footprint (V, E, n) as you use the prototype.
+        </div>
         <div style="overflow-x: auto;">
-          <table class="ds-table">
+          <table class="ds-table" id="table-complexity-ref">
             <thead>
               <tr>
                 <th>Data Structure</th>
                 <th>Operation</th>
-                <th>Best Case</th>
-                <th>Average Case</th>
-                <th>Worst Case</th>
-                <th>Space Complexity</th>
+                <th>Best</th>
+                <th>Average</th>
+                <th>Worst</th>
+                <th>Live Space</th>
+                <th>Calls</th>
+                <th>Last / Avg Time</th>
               </tr>
             </thead>
-            <tbody>
-              <tr><td>Graph (Adjacency List)</td><td>Add User (Vertex)</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(V)</td></tr>
-              <tr><td>Graph (Adjacency List)</td><td>Connect Users (Edge)</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(E)</td></tr>
-              <tr><td>Graph (Adjacency List)</td><td>BFS Shortest Path</td><td>O(1)</td><td>O(V + E)</td><td>O(V + E)</td><td>O(V) queue & visited</td></tr>
-              <tr><td>Queue (Linked Nodes)</td><td>Enqueue / Dequeue</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(n)</td></tr>
-              <tr><td>Linked List (Head/Tail)</td><td>Add First / Add Last</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(n)</td></tr>
-              <tr><td>Linked List (Head/Tail)</td><td>Keyword Search</td><td>O(1) (found at head)</td><td>O(n)</td><td>O(n)</td><td>O(1) aux</td></tr>
-              <tr><td>Stack (Top Index)</td><td>Push / Pop / Peek</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(n)</td></tr>
-            </tbody>
+            <tbody></tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <!-- 5. C++ BACKEND CODE VIEWER -->
+    <section id="panel-cpp" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span>⚡ Live C++ Execution Code (Updates with Your Actions)</span>
+          <span class="complexity-tag" id="cpp-mode-badge" style="background:#fef3c7; color:#92400e;">Checking...</span>
+        </div>
+        <div class="card-subtitle">
+          Automatically reflects every user, connection, queued message, and stack action currently stored in the backend.
+        </div>
+        <pre id="cpp-live-viewer" style="background:#0f172a; color:#86efac; padding:14px; border-radius:8px; overflow:auto; max-height:320px; font-size:0.8rem; line-height:1.45;">// Perform any action to see live C++ calls...</pre>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>💻 Full C++17 Data Structures Source (<code>backend/ds_backend.cpp</code>)</span>
+        </div>
+        <div class="card-subtitle">
+          Complete C++17 implementation of <code>Graph</code>, <code>Queue</code>, <code>Stack</code>, <code>saveToDatabaseFile()</code>, and <code>loadFromDatabaseFile()</code>.
+        </div>
+        <pre id="cpp-code-viewer" style="background:#0f172a; color:#e2e8f0; padding:14px; border-radius:8px; overflow:auto; max-height:420px; font-size:0.8rem; line-height:1.45;">Loading backend/ds_backend.cpp...</pre>
       </div>
     </section>
 
@@ -1126,71 +1186,6 @@ class Queue {
     return val;
   }
 
-  toArray() {
-    const arr = [];
-    let curr = this.head;
-    while (curr) {
-      arr.push(curr.data);
-      curr = curr.next;
-    }
-    return arr;
-  }
-}
-
-/**
- * 3. SINGLY LINKED LIST DATA STRUCTURE
- * Represents sequential chat history.
- */
-class LinkedList {
-  constructor() {
-    this.head = null;
-    this.tail = null;
-    this.size = 0;
-  }
-
-  addLast(data) {
-    const node = new Node(data);
-    if (!this.tail) {
-      this.head = node;
-      this.tail = node;
-    } else {
-      this.tail.next = node;
-      this.tail = node;
-    }
-    this.size++;
-  }
-
-  addFirst(data) {
-    const node = new Node(data);
-    node.next = this.head;
-    this.head = node;
-    if (!this.tail) this.tail = node;
-    this.size++;
-  }
-
-  removeFirst() {
-    if (!this.head) return null;
-    const val = this.head.data;
-    this.head = this.head.next;
-    if (!this.head) this.tail = null;
-    this.size--;
-    return val;
-  }
-
-  removeLast() {
-    if (!this.head) return null;
-    if (this.head === this.tail) return this.removeFirst();
-    let curr = this.head;
-    while (curr.next !== this.tail) {
-      curr = curr.next;
-    }
-    const val = this.tail.data;
-    curr.next = null;
-    this.tail = curr;
-    this.size--;
-    return val;
-  }
-
   // Linear Search: O(n)
   search(predicate) {
     let curr = this.head;
@@ -1260,11 +1255,55 @@ class Stack {
 // =========================================================================
 let g = new Graph();
 let q = new Queue();
-let chatList = new LinkedList();
 let actionStack = new Stack();
 let msgCounter = 100;
 let highlightedPath = [];
 let highlightedSearchId = null;
+
+// Live Operation Telemetry & Complexity Tracking
+let lastOpKey = null;
+let lastBenchResults = null;
+const COMPLEXITY_DEFS = [
+  { key: 'GRAPH_ADD_USER', ds: 'Graph', dsFull: 'Graph (Adjacency List)', op: 'Add User (Vertex)', best: 'O(1)', avg: 'O(1)', worst: 'O(1)', space: () => `O(V) · ${g.users().length}V`, isO1: true },
+  { key: 'GRAPH_ADD_EDGE', ds: 'Graph', dsFull: 'Graph (Adjacency List)', op: 'Connect Users (Edge)', best: 'O(1)', avg: 'O(1)', worst: 'O(1)', space: () => `O(E) · ${g.edges().length}E`, isO1: true },
+  { key: 'GRAPH_DEL_EDGE', ds: 'Graph', dsFull: 'Graph (Adjacency List)', op: 'Remove Connection', best: 'O(1)', avg: 'O(1)', worst: 'O(1)', space: () => `O(E) · ${g.edges().length}E`, isO1: true },
+  { key: 'GRAPH_BFS', ds: 'Graph', dsFull: 'Graph (Adjacency List)', op: 'BFS Shortest Path', best: 'O(1)', avg: 'O(V + E)', worst: 'O(V + E)', space: () => `O(V) · ${g.users().length}V`, isO1: false },
+  { key: 'GRAPH_MUTUALS', ds: 'Graph', dsFull: 'Graph (Adjacency List)', op: 'Mutual Contacts', best: 'O(1)', avg: 'O(deg)', worst: 'O(V)', space: () => `O(deg) · ${g.users().length}V`, isO1: false },
+  { key: 'GRAPH_SUGGEST', ds: 'Graph', dsFull: 'Graph (Adjacency List)', op: 'Suggest Connections', best: 'O(1)', avg: 'O(V + E)', worst: 'O(V + E)', space: () => `O(V) · ${g.users().length}V`, isO1: false },
+  { key: 'QUEUE_ENQUEUE', ds: 'Queue', dsFull: 'Queue (Linked Nodes)', op: 'Enqueue (Send)', best: 'O(1)', avg: 'O(1)', worst: 'O(1)', space: () => `O(n) · ${q.size} nodes`, isO1: true },
+  { key: 'QUEUE_DEQUEUE', ds: 'Queue', dsFull: 'Queue (Linked Nodes)', op: 'Dequeue (Process)', best: 'O(1)', avg: 'O(1)', worst: 'O(1)', space: () => `O(n) · ${q.size} nodes`, isO1: true },
+  { key: 'QUEUE_SEARCH', ds: 'Queue', dsFull: 'Queue (Linked Nodes)', op: 'Keyword Search', best: 'O(1)', avg: 'O(n)', worst: 'O(n)', space: () => `O(1) aux · ${q.size} nodes`, isO1: false },
+  { key: 'STACK_PUSH', ds: 'Stack', dsFull: 'Stack (Top Index)', op: 'Push (Record Action)', best: 'O(1)', avg: 'O(1)', worst: 'O(1)', space: () => `O(n) · ${actionStack.size} frames`, isO1: true },
+  { key: 'STACK_POP', ds: 'Stack', dsFull: 'Stack (Top Index)', op: 'Pop (Undo Action)', best: 'O(1)', avg: 'O(1)', worst: 'O(1)', space: () => `O(n) · ${actionStack.size} frames`, isO1: true },
+  { key: 'STACK_PEEK', ds: 'Stack', dsFull: 'Stack (Top Index)', op: 'Peek (Inspect Top)', best: 'O(1)', avg: 'O(1)', worst: 'O(1)', space: () => `O(1) aux · ${actionStack.size} frames`, isO1: true }
+];
+
+let opStats = {};
+function initOpStats() {
+  opStats = {};
+  COMPLEXITY_DEFS.forEach(d => {
+    opStats[d.key] = { calls: 0, totalMs: 0, lastMs: 0 };
+  });
+  lastOpKey = null;
+}
+initOpStats();
+
+function measureOp(key, fn) {
+  const t0 = performance.now();
+  const res = fn();
+  const dt = Math.max(0.001, performance.now() - t0);
+  if (!opStats[key]) opStats[key] = { calls: 0, totalMs: 0, lastMs: 0 };
+  opStats[key].calls++;
+  opStats[key].totalMs += dt;
+  opStats[key].lastMs = dt;
+  lastOpKey = key;
+  return res;
+}
+
+function fmtDuration(ms) {
+  if (ms < 1) return (ms * 1000).toFixed(1) + ' μs';
+  return ms.toFixed(2) + ' ms';
+}
 
 // UI helpers
 const getEl = id => document.getElementById(id);
@@ -1279,7 +1318,130 @@ function logOp(text, complexity = 'O(1)') {
 }
 
 function recordAction(action) {
-  actionStack.push(action);
+  measureOp('STACK_PUSH', () => actionStack.push(action));
+}
+
+// ----------------- C++ BACKEND BRIDGE -----------------
+let cppConnected = false;
+let serverDbConnected = false;
+
+function saveFileDB() {
+  if (!serverDbConnected || cppConnected) return;
+  const snapshot = {
+    users: g.users(),
+    edges: g.edges(),
+    queue: q.toArray(),
+    actions: actionStack.items,
+    msgCounter,
+    opStats,
+    lastOpKey
+  };
+  fetch('/api/db', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(snapshot)
+  }).catch(() => {});
+}
+
+async function loadFileDB() {
+  try {
+    const res = await fetch('/api/db');
+    const json = await res.json();
+    if (json.exists && json.data && (json.data.users.length || json.data.queue.length)) {
+      const snap = json.data;
+      g = new Graph();
+      q = new Queue();
+      actionStack = new Stack();
+      (snap.users || []).forEach(u => g.addUser(u));
+      (snap.edges || []).forEach(([u1, u2]) => g.addEdge(u1, u2));
+      (snap.queue || []).forEach(m => q.enqueue(m));
+      (snap.actions || []).forEach(a => actionStack.push(a));
+      msgCounter = snap.msgCounter || 100;
+      if (snap.opStats) opStats = snap.opStats;
+      if (snap.lastOpKey) lastOpKey = snap.lastOpKey;
+      updateAllUI();
+      logOp(`💾 <b>Restored from File Database (backend/database.json)</b>: ${g.users().length} users, ${q.size} queued messages.`, 'O(1)');
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+function applyCppState(state) {
+  if (!state) return;
+  g = new Graph();
+  q = new Queue();
+  actionStack = new Stack();
+  (state.users || []).forEach(u => g.addUser(u));
+  (state.edges || []).forEach(([u1, u2]) => g.addEdge(u1, u2));
+  (state.queue || []).forEach(m => q.enqueue(m));
+  (state.actions || []).forEach(a => actionStack.push(a));
+  msgCounter = state.msgCounter || 100;
+}
+
+async function sendCpp(cmd, opKey) {
+  const res = await fetch('/api/cmd', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ cmd })
+  });
+  const data = await res.json();
+  if (!data.cppReady) {
+    cppConnected = false;
+    updateBackendBadge();
+    return null;
+  }
+  if (opKey && data.ok !== false) {
+    const dt = Math.max(0.001, data.elapsedMs || 0.01);
+    if (!opStats[opKey]) opStats[opKey] = { calls: 0, totalMs: 0, lastMs: 0 };
+    opStats[opKey].calls++;
+    opStats[opKey].totalMs += dt;
+    opStats[opKey].lastMs = dt;
+    lastOpKey = opKey;
+  }
+  if (data.state) applyCppState(data.state);
+  return data;
+}
+
+function updateBackendBadge() {
+  const el = getEl('backend-status');
+  const dbEl = getEl('db-status');
+  const badge = getEl('cpp-mode-badge');
+  if (cppConnected) {
+    if (el) { el.textContent = '⚙️ Engine: C++17 Backend (Active)'; el.style.color = '#15803d'; }
+    if (dbEl) { dbEl.textContent = '🗄️ C++ DB: backend/database.dat'; dbEl.style.color = '#15803d'; }
+    if (badge) { badge.textContent = 'C++17 Connected'; badge.style.background = '#dcfce7'; badge.style.color = '#166534'; }
+  } else if (serverDbConnected) {
+    if (el) { el.textContent = '⚙️ Engine: Node.js + JS (C++ .exe blocked by Win Security)'; el.style.color = '#0369a1'; }
+    if (dbEl) { dbEl.textContent = '🗄️ File DB: backend/database.json'; dbEl.style.color = '#15803d'; }
+    if (badge) { badge.textContent = 'File DB Connected (JS Engine)'; badge.style.background = '#dcfce7'; badge.style.color = '#166534'; }
+  } else {
+    if (el) { el.textContent = '⚙️ Engine: Browser JS (Run start.bat for DB)'; el.style.color = '#b45309'; }
+    if (dbEl) { dbEl.textContent = '🗄️ DB: Offline (Memory Only)'; dbEl.style.color = '#b45309'; }
+    if (badge) { badge.textContent = 'Offline (Run start.bat)'; badge.style.background = '#fef3c7'; badge.style.color = '#92400e'; }
+  }
+}
+
+async function checkCppBackend() {
+  try {
+    if (location.protocol === 'file:') throw new Error('file protocol');
+    const r = await fetch('/api/status');
+    const st = await r.json();
+    cppConnected = !!st.cppReady;
+    serverDbConnected = true;
+    updateBackendBadge();
+    const codeRes = await fetch('/api/code');
+    if (codeRes.ok) {
+      const code = await codeRes.text();
+      if (getEl('cpp-code-viewer')) getEl('cpp-code-viewer').textContent = code;
+    }
+  } catch (e) {
+    cppConnected = false;
+    updateBackendBadge();
+    if (getEl('cpp-code-viewer')) {
+      getEl('cpp-code-viewer').textContent = '// Open via start.bat (http://localhost:3000) to load and execute backend/ds_backend.cpp natively.\n// Source file location: backend/ds_backend.cpp';
+    }
+  }
 }
 
 function updateAllUI() {
@@ -1288,16 +1450,67 @@ function updateAllUI() {
   renderGraphSVG();
   renderAdjacencyTable();
   renderQueueView();
-  renderChatView();
   renderStackView();
-  saveToDatabase();
+  renderComplexityReference();
+  renderBestDSAnalyzer();
+  renderCppLiveCode();
+  saveFileDB();
+}
+
+function renderCppLiveCode() {
+  const el = getEl('cpp-live-viewer');
+  if (!el) return;
+  const escCpp = s => String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+  const users = g.users();
+  const edges = g.edges();
+  const msgs = q.toArray();
+  const actions = actionStack.items;
+
+  const lines = [
+    '// ============================================================',
+    '// LIVE C++17 STATE SNAPSHOT (Auto-updated on every action)',
+    '// ============================================================',
+    'Graph g;',
+    ...(users.length ? users.map(u => `g.addUser("${escCpp(u)}");`) : ['// (No users yet)']),
+    ...(edges.length ? edges.map(([a, b]) => `g.addEdge("${escCpp(a)}", "${escCpp(b)}");`) : ['// (No edges yet)']),
+    '',
+    'Queue q;',
+    ...(msgs.length
+      ? msgs.map(m => `q.enqueue({${m.id}, "${escCpp(m.from)}", "${escCpp(m.to)}", "${escCpp(m.text)}", "${escCpp(m.time)}"});`)
+      : ['// (Queue is empty)']),
+    '',
+    'Stack actionStack;',
+    ...(actions.length
+      ? actions.map(a => {
+          if (a.type === 'ADD_USER') return `actionStack.push({"ADD_USER", "${escCpp(a.name)}", "", {}});`;
+          if (a.type === 'ADD_EDGE' || a.type === 'DEL_EDGE') return `actionStack.push({"${a.type}", "${escCpp(a.u1)}", "${escCpp(a.u2)}", {}});`;
+          const m = a.msg || { id: 0, from: '', to: '', text: '', time: '' };
+          return `actionStack.push({"${a.type}", "", "", {${m.id}, "${escCpp(m.from)}", "${escCpp(m.to)}", "${escCpp(m.text)}", "${escCpp(m.time)}"}});`;
+        })
+      : ['// (Stack is empty)']),
+    '',
+    `// Persisted to: ${cppConnected ? 'backend/database.dat' : (serverDbConnected ? 'backend/database.json' : 'Memory only')}`
+  ];
+  el.textContent = lines.join('\n');
 }
 
 // ----------------- Graph Actions -----------------
-function uiAddUser() {
+async function uiAddUser() {
   const name = getEl('input-username').value.trim();
   if (!name) { alert('Please enter a username.'); return; }
-  if (!g.addUser(name)) { alert('User already exists in graph.'); return; }
+  if (cppConnected) {
+    const r = await sendCpp(`ADD_USER\t${name}`, 'GRAPH_ADD_USER');
+    if (r) {
+      if (!r.ok) { alert(r.message); return; }
+      opStats['STACK_PUSH'].calls++;
+      logOp(r.message, r.complexity);
+      getEl('input-username').value = '';
+      updateAllUI();
+      return;
+    }
+  }
+  const added = measureOp('GRAPH_ADD_USER', () => g.addUser(name));
+  if (!added) { alert('User already exists in graph.'); return; }
 
   recordAction({ type: 'ADD_USER', name });
   logOp(`Graph.addUser("<b>${name}</b>"): Added new vertex.`, 'O(1)');
@@ -1305,35 +1518,71 @@ function uiAddUser() {
   updateAllUI();
 }
 
-function uiConnectUsers() {
+async function uiConnectUsers() {
   const u1 = getEl('select-graph-u1').value;
   const u2 = getEl('select-graph-u2').value;
   if (!u1 || !u2 || u1 === u2) { alert('Please choose two distinct users.'); return; }
-  if (!g.addEdge(u1, u2)) { alert('Users are already connected.'); return; }
+  if (cppConnected) {
+    const r = await sendCpp(`ADD_EDGE\t${u1}\t${u2}`, 'GRAPH_ADD_EDGE');
+    if (r) {
+      if (!r.ok) { alert(r.message); return; }
+      opStats['STACK_PUSH'].calls++;
+      logOp(r.message, r.complexity);
+      updateAllUI();
+      return;
+    }
+  }
+  const ok = measureOp('GRAPH_ADD_EDGE', () => g.addEdge(u1, u2));
+  if (!ok) { alert('Users are already connected.'); return; }
 
   recordAction({ type: 'ADD_EDGE', u1, u2 });
   logOp(`Graph.addEdge("<b>${u1}</b>", "<b>${u2}</b>"): Created undirected edge.`, 'O(1)');
   updateAllUI();
 }
 
-function uiDisconnectUsers() {
+async function uiDisconnectUsers() {
   const u1 = getEl('select-graph-u1').value;
   const u2 = getEl('select-graph-u2').value;
-  if (!g.removeEdge(u1, u2)) { alert('No connection exists between these users.'); return; }
+  if (cppConnected) {
+    const r = await sendCpp(`DEL_EDGE\t${u1}\t${u2}`, 'GRAPH_DEL_EDGE');
+    if (r) {
+      if (!r.ok) { alert(r.message); return; }
+      opStats['STACK_PUSH'].calls++;
+      logOp(r.message, r.complexity);
+      updateAllUI();
+      return;
+    }
+  }
+  const ok = measureOp('GRAPH_DEL_EDGE', () => g.removeEdge(u1, u2));
+  if (!ok) { alert('No connection exists between these users.'); return; }
 
   recordAction({ type: 'DEL_EDGE', u1, u2 });
   logOp(`Graph.removeEdge("<b>${u1}</b>", "<b>${u2}</b>"): Connection removed.`, 'O(1)');
   updateAllUI();
 }
 
-function uiFindShortestPath() {
+async function uiFindShortestPath() {
   const u1 = getEl('select-graph-u1').value;
   const u2 = getEl('select-graph-u2').value;
   if (!u1 || !u2) { alert('Select two users.'); return; }
 
-  const path = g.shortestPath(u1, u2);
+  if (cppConnected) {
+    const r = await sendCpp(`BFS\t${u1}\t${u2}`, 'GRAPH_BFS');
+    if (r) {
+      highlightedPath = r.path || [];
+      renderGraphSVG();
+      renderComplexityReference();
+      renderBestDSAnalyzer();
+      logOp(r.message, r.complexity);
+      return;
+    }
+  }
+
+  const path = measureOp('GRAPH_BFS', () => g.shortestPath(u1, u2));
   highlightedPath = path || [];
   renderGraphSVG();
+  renderComplexityReference();
+  renderBestDSAnalyzer();
 
   if (path) {
     logOp(`Graph.shortestPath (BFS): <b>${path.join(' ➔ ')}</b> (${path.length - 1} hops).`, 'O(V + E)');
@@ -1342,18 +1591,43 @@ function uiFindShortestPath() {
   }
 }
 
-function uiFindMutuals() {
+async function uiFindMutuals() {
   const u1 = getEl('select-graph-u1').value;
   const u2 = getEl('select-graph-u2').value;
   if (u1 === u2) { alert('Choose two different users.'); return; }
-  const mutuals = g.getMutuals(u1, u2);
+  if (cppConnected) {
+    const r = await sendCpp(`MUTUALS\t${u1}\t${u2}`, 'GRAPH_MUTUALS');
+    if (r) {
+      const text = (r.mutuals && r.mutuals.length) ? r.mutuals.join(', ') : 'None';
+      renderComplexityReference();
+      renderBestDSAnalyzer();
+      logOp(`C++ Mutual Contacts of ${u1} & ${u2}: <b>${text}</b>`, r.complexity);
+      return;
+    }
+  }
+  const mutuals = measureOp('GRAPH_MUTUALS', () => g.getMutuals(u1, u2));
   const text = mutuals.length ? mutuals.join(', ') : 'None';
+  renderComplexityReference();
+  renderBestDSAnalyzer();
   logOp(`Mutual Contacts of ${u1} & ${u2}: <b>${text}</b>`, 'O(deg(u1))');
 }
 
-function uiSuggestFriends() {
+async function uiSuggestFriends() {
   const u = getEl('select-graph-u1').value;
-  const suggestions = g.suggestConnections(u);
+  if (cppConnected) {
+    const r = await sendCpp(`SUGGEST\t${u}`, 'GRAPH_SUGGEST');
+    if (r) {
+      renderComplexityReference();
+      renderBestDSAnalyzer();
+      const s = r.suggestions || [];
+      if (!s.length) logOp(`C++: No connection suggestions for <b>${u}</b>.`, r.complexity);
+      else logOp(`C++ Suggested Connections for <b>${u}</b>: <b>${s.map(x => `${x.candidate} (${x.common} mutuals)`).join(', ')}</b>`, r.complexity);
+      return;
+    }
+  }
+  const suggestions = measureOp('GRAPH_SUGGEST', () => g.suggestConnections(u));
+  renderComplexityReference();
+  renderBestDSAnalyzer();
   if (!suggestions.length) {
     logOp(`No connection suggestions for <b>${u}</b> (already connected or no mutuals).`, 'O(V + E)');
   } else {
@@ -1363,7 +1637,7 @@ function uiSuggestFriends() {
 }
 
 // ----------------- Queue Actions -----------------
-function uiEnqueue() {
+async function uiEnqueue() {
   const from = getEl('select-queue-from').value;
   const to = getEl('select-queue-to').value;
   const text = getEl('input-queue-text').value.trim();
@@ -1377,69 +1651,133 @@ function uiEnqueue() {
     return;
   }
 
+  if (cppConnected) {
+    const r = await sendCpp(`ENQUEUE\t${from}\t${to}\t${text}\t${getTimeStr()}`, 'QUEUE_ENQUEUE');
+    if (r) {
+      if (!r.ok) { alert(r.message); return; }
+      opStats['STACK_PUSH'].calls++;
+      logOp(r.message, r.complexity);
+      getEl('input-queue-text').value = '';
+      updateAllUI();
+      return;
+    }
+  }
+
   const msg = { id: ++msgCounter, from, to, text, time: getTimeStr() };
-  q.enqueue(msg);
+  measureOp('QUEUE_ENQUEUE', () => q.enqueue(msg));
   recordAction({ type: 'ENQUEUE', msg });
   logOp(`Queue.enqueue(Msg #${msg.id}): Appended to Rear.`, 'O(1)');
   getEl('input-queue-text').value = '';
   updateAllUI();
 }
 
-function uiDequeue() {
-  const msg = q.dequeue();
+async function uiDequeue() {
+  if (cppConnected) {
+    const r = await sendCpp('DEQUEUE', 'QUEUE_DEQUEUE');
+    if (r) {
+      if (!r.ok) { alert(r.message); return; }
+      opStats['STACK_PUSH'].calls++;
+      logOp(r.message, r.complexity);
+      updateAllUI();
+      return;
+    }
+  }
+  const msg = measureOp('QUEUE_DEQUEUE', () => q.dequeue());
   if (!msg) {
     alert('Queue Underflow: No messages waiting to be processed.');
     return;
   }
 
-  // Dequeued message automatically flows into the Chat Linked List
-  chatList.addLast(msg);
-  recordAction({ type: 'DEQUEUE_TO_CHAT', msg });
-  logOp(`Queue.dequeue(): Popped Msg #${msg.id} from FRONT (FIFO) ➔ Delivered into LinkedList.addLast().`, 'O(1)');
+  recordAction({ type: 'DEQUEUE', msg });
+  logOp(`Queue.dequeue(): Processed Msg #${msg.id} ("${msg.text}") from FRONT (FIFO).`, 'O(1)');
   updateAllUI();
 }
 
-// ----------------- Linked List Actions -----------------
-function uiChatAdd(position) {
-  const from = getEl('select-chat-from').value;
-  const to = getEl('select-chat-to').value;
-  const text = getEl('input-chat-text').value.trim();
-
-  if (!from || !to || from === to) { alert('Select distinct users.'); return; }
-  if (!text) { alert('Enter message text.'); return; }
-
-  const msg = { id: ++msgCounter, from, to, text, time: getTimeStr() };
-  if (position === 'first') {
-    chatList.addFirst(msg);
-    recordAction({ type: 'CHAT_ADD_FIRST', msg });
-    logOp(`LinkedList.addFirst(Msg #${msg.id}): Prepended at HEAD pointer.`, 'O(1)');
-  } else {
-    chatList.addLast(msg);
-    recordAction({ type: 'CHAT_ADD_LAST', msg });
-    logOp(`LinkedList.addLast(Msg #${msg.id}): Appended at TAIL pointer.`, 'O(1)');
-  }
-  getEl('input-chat-text').value = '';
-  updateAllUI();
-}
-
-function uiSearchChat() {
-  const keyword = getEl('input-chat-search').value.trim().toLowerCase();
+async function uiSearchQueue() {
+  const keyword = getEl('input-queue-search').value.trim().toLowerCase();
   if (!keyword) { alert('Enter a keyword to search.'); return; }
 
-  const result = chatList.search(m => m.text.toLowerCase().includes(keyword));
+  if (cppConnected) {
+    const r = await sendCpp(`SEARCH_QUEUE\t${keyword}`, 'QUEUE_SEARCH');
+    if (r && r.search) {
+      if (r.search.found) {
+        highlightedSearchId = r.search.id;
+        logOp(`C++ Queue.search("${keyword}"): <b>Found in Node #${r.search.id}</b> at position ${r.search.index} after ${r.search.steps} node comparison(s).`, 'O(n)');
+      } else {
+        highlightedSearchId = null;
+        logOp(`C++ Queue.search("${keyword}"): <b>Not found</b>. Traversed all ${r.search.steps} node(s) reaching NULL.`, 'O(n)');
+      }
+      renderQueueView();
+      renderComplexityReference();
+      renderBestDSAnalyzer();
+      return;
+    }
+  }
+
+  const result = measureOp('QUEUE_SEARCH', () => q.search(m => m.text.toLowerCase().includes(keyword)));
   if (result.found) {
     highlightedSearchId = result.data.id;
-    logOp(`LinkedList.search("${keyword}"): <b>Found in Node #${result.data.id}</b> at index ${result.index} after ${result.steps} node comparison(s).`, 'O(n)');
+    logOp(`Queue.search("${keyword}"): <b>Found in Node #${result.data.id}</b> at position ${result.index} after ${result.steps} node comparison(s).`, 'O(n)');
   } else {
     highlightedSearchId = null;
-    logOp(`LinkedList.search("${keyword}"): <b>Not found</b>. Traversed all ${result.steps} node(s) reaching NULL pointer.`, 'O(n)');
+    logOp(`Queue.search("${keyword}"): <b>Not found</b>. Traversed all ${result.steps} node(s) reaching NULL.`, 'O(n)');
   }
-  renderChatView();
+  renderQueueView();
+  renderComplexityReference();
+  renderBestDSAnalyzer();
+  renderCppLiveCode();
+  saveFileDB();
+}
+
+function renderCppLiveCode() {
+  const el = getEl('cpp-live-viewer');
+  if (!el) return;
+  const escCpp = s => String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+  const users = g.users();
+  const edges = g.edges();
+  const msgs = q.toArray();
+  const actions = actionStack.items;
+
+  const lines = [
+    '// ============================================================',
+    '// LIVE C++17 STATE SNAPSHOT (Auto-updated on every action)',
+    '// ============================================================',
+    'Graph g;',
+    ...(users.length ? users.map(u => `g.addUser("${escCpp(u)}");`) : ['// (No users yet)']),
+    ...(edges.length ? edges.map(([a, b]) => `g.addEdge("${escCpp(a)}", "${escCpp(b)}");`) : ['// (No edges yet)']),
+    '',
+    'Queue q;',
+    ...(msgs.length
+      ? msgs.map(m => `q.enqueue({${m.id}, "${escCpp(m.from)}", "${escCpp(m.to)}", "${escCpp(m.text)}", "${escCpp(m.time)}"});`)
+      : ['// (Queue is empty)']),
+    '',
+    'Stack actionStack;',
+    ...(actions.length
+      ? actions.map(a => {
+          if (a.type === 'ADD_USER') return `actionStack.push({"ADD_USER", "${escCpp(a.name)}", "", {}});`;
+          if (a.type === 'ADD_EDGE' || a.type === 'DEL_EDGE') return `actionStack.push({"${a.type}", "${escCpp(a.u1)}", "${escCpp(a.u2)}", {}});`;
+          const m = a.msg || { id: 0, from: '', to: '', text: '', time: '' };
+          return `actionStack.push({"${a.type}", "", "", {${m.id}, "${escCpp(m.from)}", "${escCpp(m.to)}", "${escCpp(m.text)}", "${escCpp(m.time)}"}});`;
+        })
+      : ['// (Stack is empty)']),
+    '',
+    `// Persisted to: ${cppConnected ? 'backend/database.dat' : (serverDbConnected ? 'backend/database.json' : 'Memory only')}`
+  ];
+  el.textContent = lines.join('\n');
 }
 
 // ----------------- Stack Actions (Undo) -----------------
-function uiUndo() {
-  const action = actionStack.pop();
+async function uiUndo() {
+  if (cppConnected) {
+    const r = await sendCpp('UNDO', 'STACK_POP');
+    if (r) {
+      if (!r.ok) { alert(r.message); return; }
+      logOp(r.message, r.complexity);
+      updateAllUI();
+      return;
+    }
+  }
+  const action = measureOp('STACK_POP', () => actionStack.pop());
   if (!action) {
     alert('Stack Underflow: No recent actions to undo.');
     return;
@@ -1463,36 +1801,77 @@ function uiUndo() {
       q.removeLast();
       logOp(`Stack.pop(): Undid <b>ENQUEUE</b> of Msg #${action.msg.id}.`, 'O(1)');
       break;
-    case 'DEQUEUE_TO_CHAT':
-      chatList.removeLast();
+    case 'DEQUEUE':
       q.prepend(action.msg);
-      logOp(`Stack.pop(): Undid <b>PROCESS</b> (Removed Msg #${action.msg.id} from chat, restored to queue front).`, 'O(1)');
-      break;
-    case 'CHAT_ADD_LAST':
-      chatList.removeLast();
-      logOp(`Stack.pop(): Undid <b>CHAT_ADD_LAST</b> (Popped Msg #${action.msg.id}).`, 'O(1)');
-      break;
-    case 'CHAT_ADD_FIRST':
-      chatList.removeFirst();
-      logOp(`Stack.pop(): Undid <b>CHAT_ADD_FIRST</b> (Removed Head Msg #${action.msg.id}).`, 'O(1)');
+      logOp(`Stack.pop(): Undid <b>DEQUEUE</b> (Restored Msg #${action.msg.id} to queue front).`, 'O(1)');
       break;
   }
   updateAllUI();
 }
 
-function uiPeekStack() {
-  const top = actionStack.peek();
+async function uiPeekStack() {
+  if (cppConnected) {
+    const r = await sendCpp('PEEK', 'STACK_PEEK');
+    if (r) {
+      logOp(r.message, r.complexity);
+      renderComplexityReference();
+      renderBestDSAnalyzer();
+      return;
+    }
+  }
+  const top = measureOp('STACK_PEEK', () => actionStack.peek());
   if (!top) {
     logOp('Stack.peek(): Stack is empty.', 'O(1)');
   } else {
     logOp(`Stack.peek(): Current top action is <b>${top.type}</b> (Not removed).`, 'O(1)');
   }
+  renderComplexityReference();
+  renderBestDSAnalyzer();
+  renderCppLiveCode();
+  saveFileDB();
+}
+
+function renderCppLiveCode() {
+  const el = getEl('cpp-live-viewer');
+  if (!el) return;
+  const escCpp = s => String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+  const users = g.users();
+  const edges = g.edges();
+  const msgs = q.toArray();
+  const actions = actionStack.items;
+
+  const lines = [
+    '// ============================================================',
+    '// LIVE C++17 STATE SNAPSHOT (Auto-updated on every action)',
+    '// ============================================================',
+    'Graph g;',
+    ...(users.length ? users.map(u => `g.addUser("${escCpp(u)}");`) : ['// (No users yet)']),
+    ...(edges.length ? edges.map(([a, b]) => `g.addEdge("${escCpp(a)}", "${escCpp(b)}");`) : ['// (No edges yet)']),
+    '',
+    'Queue q;',
+    ...(msgs.length
+      ? msgs.map(m => `q.enqueue({${m.id}, "${escCpp(m.from)}", "${escCpp(m.to)}", "${escCpp(m.text)}", "${escCpp(m.time)}"});`)
+      : ['// (Queue is empty)']),
+    '',
+    'Stack actionStack;',
+    ...(actions.length
+      ? actions.map(a => {
+          if (a.type === 'ADD_USER') return `actionStack.push({"ADD_USER", "${escCpp(a.name)}", "", {}});`;
+          if (a.type === 'ADD_EDGE' || a.type === 'DEL_EDGE') return `actionStack.push({"${a.type}", "${escCpp(a.u1)}", "${escCpp(a.u2)}", {}});`;
+          const m = a.msg || { id: 0, from: '', to: '', text: '', time: '' };
+          return `actionStack.push({"${a.type}", "", "", {${m.id}, "${escCpp(m.from)}", "${escCpp(m.to)}", "${escCpp(m.text)}", "${escCpp(m.time)}"}});`;
+        })
+      : ['// (Stack is empty)']),
+    '',
+    `// Persisted to: ${cppConnected ? 'backend/database.dat' : (serverDbConnected ? 'backend/database.json' : 'Memory only')}`
+  ];
+  el.textContent = lines.join('\n');
 }
 
 // ----------------- RENDER FUNCTIONS -----------------
 function renderSelectOptions() {
   const users = g.users();
-  const selectIds = ['select-graph-u1', 'select-graph-u2', 'select-queue-from', 'select-queue-to', 'select-chat-from', 'select-chat-to'];
+  const selectIds = ['select-graph-u1', 'select-graph-u2', 'select-queue-from', 'select-queue-to'];
 
   selectIds.forEach((id, idx) => {
     const el = getEl(id);
@@ -1514,11 +1893,9 @@ function renderStatsAndBadges() {
 
   getEl('badge-users').textContent = g.users().length;
   getEl('badge-queue').textContent = q.size;
-  getEl('badge-chat').textContent = chatList.size;
   getEl('badge-stack').textContent = actionStack.size;
 
   getEl('queue-count').textContent = q.size;
-  getEl('chat-count').textContent = chatList.size;
   getEl('stack-count').textContent = actionStack.size;
 }
 
@@ -1595,16 +1972,20 @@ function renderGraphSVG() {
 function renderQueueView() {
   const items = q.toArray();
   const strip = getEl('queue-visual-strip');
+  const convoEl = getEl('chat-conversation-box');
+
   if (!items.length) {
     strip.innerHTML = '<span style="color: var(--text-sub); font-size: 0.85rem;">Queue is empty (Underflow condition). Enqueue a message to see FIFO flow.</span>';
+    convoEl.innerHTML = '<span style="color: var(--text-sub); font-size: 0.85rem; align-self: center;">No messages in queue. Enqueue a message above to see it here.</span>';
     return;
   }
 
   let html = `<div class="pointer-pill front-pill">FRONT<br>Head Pointer (Next out)</div><span class="arr-sym">➔</span>`;
   items.forEach((m, idx) => {
     const isFront = idx === 0;
+    const isHit = m.id === highlightedSearchId;
     html += `
-      <div class="queue-node ${isFront ? 'front' : ''}">
+      <div class="queue-node ${isFront ? 'front' : ''}" style="${isHit ? 'outline:3px solid #eab308; background:#fef08a;' : ''}">
         <div class="q-meta">
           <span>Msg #${m.id}</span>
           <span>${m.time}</span>
@@ -1621,51 +2002,21 @@ function renderQueueView() {
   });
   html += `<span class="arr-sym">➔</span><div class="pointer-pill rear-pill">REAR<br>Tail Pointer (Next in)</div>`;
   strip.innerHTML = html;
-}
 
-function renderChatView() {
-  const nodes = chatList.toArray();
-  const chainEl = getEl('ll-visual-chain');
-  const convoEl = getEl('chat-conversation-box');
-
-  if (!nodes.length) {
-    chainEl.innerHTML = '<span class="ll-null">HEAD = NULL</span>';
-    convoEl.innerHTML = '<span style="color: var(--text-sub); font-size: 0.85rem; align-self: center;">No messages delivered yet. Dequeue from Queue or use Add Last.</span>';
-    return;
-  }
-
-  // Linked list node visual
-  let chainHtml = `<div class="pointer-pill" style="background:#e2e8f0; font-weight:700;">HEAD</div><span class="arr-sym">➔</span>`;
-  nodes.forEach(m => {
-    const isHit = m.id === highlightedSearchId;
-    chainHtml += `
-      <div class="ll-node-box ${isHit ? 'highlight' : ''}">
-        <div class="ll-node-data">
-          <b>#${m.id}</b>: ${m.from} ➔ ${m.to}<br>
-          <span style="color:var(--text-sub); font-size:0.75rem;">"${m.text.slice(0, 18)}${m.text.length > 18 ? '...' : ''}"</span>
-        </div>
-        <div class="ll-node-ptr">next •</div>
-      </div>
-      <span class="arr-sym">➔</span>
-    `;
-  });
-  chainHtml += `<div class="ll-null">NULL</div>`;
-  chainEl.innerHTML = chainHtml;
-
-  // Realistic WhatsApp bubble chat
-  const firstSender = nodes[0].from;
+  // Render WhatsApp-style conversation bubbles directly from the Queue (FIFO order)
+  const firstSender = items[0].from;
   let convoHtml = '';
-  nodes.forEach(m => {
+  items.forEach(m => {
     const isOut = m.from === firstSender;
     const isHit = m.id === highlightedSearchId;
     convoHtml += `
       <div class="bubble ${isOut ? 'outgoing' : 'incoming'} ${isHit ? 'search-hit' : ''}">
         <div style="font-size:0.75rem; font-weight:700; color:${isOut ? 'var(--wa-teal-dark)' : '#b45309'}; margin-bottom: 2px;">
-          ${m.from}
+          ${m.from} ➔ ${m.to}
         </div>
         <div>${m.text}</div>
         <div class="bubble-meta">
-          <span>Node #${m.id}</span>
+          <span>Queue Node #${m.id}</span>
           <span>${m.time} ✓✓</span>
         </div>
       </div>
@@ -1693,9 +2044,7 @@ function renderStackView() {
     else if (a.type === 'ADD_EDGE') desc = `Connected ${a.u1} ↔ ${a.u2}`;
     else if (a.type === 'DEL_EDGE') desc = `Disconnected ${a.u1} ↔ ${a.u2}`;
     else if (a.type === 'ENQUEUE') desc = `Enqueued Msg #${a.msg.id} (${a.msg.from} ➔ ${a.msg.to})`;
-    else if (a.type === 'DEQUEUE_TO_CHAT') desc = `Processed Msg #${a.msg.id} to chat`;
-    else if (a.type === 'CHAT_ADD_LAST') desc = `Appended Msg #${a.msg.id} to chat`;
-    else if (a.type === 'CHAT_ADD_FIRST') desc = `Prepended Msg #${a.msg.id} to chat`;
+    else if (a.type === 'DEQUEUE') desc = `Dequeued (processed) Msg #${a.msg.id}`;
 
     html += `
       <div class="stack-item ${isTop ? 'top-item' : ''}">
@@ -1710,11 +2059,29 @@ function renderStackView() {
 }
 
 // ----------------- SAMPLE DATA LOADER -----------------
-function loadSampleData() {
+async function loadSampleData() {
+  if (cppConnected) {
+    const r = await sendCpp(`LOAD_SAMPLE\t${getTimeStr()}`);
+    if (r) {
+      highlightedPath = [];
+      highlightedSearchId = null;
+      initOpStats();
+      opStats['GRAPH_ADD_USER'].calls = 6;
+      opStats['GRAPH_ADD_EDGE'].calls = 6;
+      opStats['QUEUE_ENQUEUE'].calls = 4;
+      opStats['QUEUE_DEQUEUE'].calls = 1;
+      opStats['STACK_PUSH'].calls = 5;
+      lastOpKey = 'QUEUE_DEQUEUE';
+      lastBenchResults = null;
+      logOp('✅ <b>' + r.message + '</b>', r.complexity);
+      updateAllUI();
+      return;
+    }
+  }
   resetPrototype(true);
 
   // 1. Add Vertices (Users)
-  ['Aarav', 'Riya', 'Kabir', 'Sneha', 'Rohan', 'Priya'].forEach(u => g.addUser(u));
+  ['Aarav', 'Riya', 'Kabir', 'Sneha', 'Rohan', 'Priya'].forEach(u => measureOp('GRAPH_ADD_USER', () => g.addUser(u)));
 
   // 2. Add Undirected Edges (Connections)
   const connections = [
@@ -1725,7 +2092,7 @@ function loadSampleData() {
     ['Kabir', 'Rohan'],
     ['Sneha', 'Priya']
   ];
-  connections.forEach(([u1, u2]) => g.addEdge(u1, u2));
+  connections.forEach(([u1, u2]) => measureOp('GRAPH_ADD_EDGE', () => g.addEdge(u1, u2)));
 
   // 3. Populate Queue
   const msgs = [
@@ -1737,31 +2104,30 @@ function loadSampleData() {
 
   msgs.forEach(m => {
     const item = { id: ++msgCounter, from: m.from, to: m.to, text: m.text, time: getTimeStr() };
-    q.enqueue(item);
+    measureOp('QUEUE_ENQUEUE', () => q.enqueue(item));
     recordAction({ type: 'ENQUEUE', msg: item });
   });
 
-  // 4. Process two messages from Queue into Chat Linked List
-  const m1 = q.dequeue();
-  chatList.addLast(m1);
-  recordAction({ type: 'DEQUEUE_TO_CHAT', msg: m1 });
+  // 4. Process one message from Queue (FIFO demonstration)
+  const m1 = measureOp('QUEUE_DEQUEUE', () => q.dequeue());
+  recordAction({ type: 'DEQUEUE', msg: m1 });
 
-  const m2 = q.dequeue();
-  chatList.addLast(m2);
-  recordAction({ type: 'DEQUEUE_TO_CHAT', msg: m2 });
-
-  logOp('✅ <b>Sample Dataset Loaded</b>: 6 Users, 6 Graph Edges, 2 Queued Messages, 2 Chat Nodes, and Active Action Stack.', 'O(1)');
+  logOp('✅ <b>Sample Dataset Loaded</b>: 6 Users, 6 Graph Edges, 3 Queued Messages (1 processed FIFO), and Active Action Stack.', 'O(1)');
   updateAllUI();
 }
 
-function resetPrototype(silent = false) {
+async function resetPrototype(silent = false) {
+  if (!silent && cppConnected) {
+    await sendCpp('RESET');
+  }
   g = new Graph();
   q = new Queue();
-  chatList = new LinkedList();
   actionStack = new Stack();
   msgCounter = 100;
   highlightedPath = [];
   highlightedSearchId = null;
+  initOpStats();
+  lastBenchResults = null;
 
   if (!silent) logOp('Prototype reset to clean initial state.', 'O(1)');
   updateAllUI();
@@ -1788,7 +2154,7 @@ const demoSteps = [
     desc: 'Analyzed friends-of-friends algorithm to suggest new contacts for Aarav based on common mutual contacts.'
   },
   {
-    title: 'Step 3: Message Queue (FIFO Enqueue & Dequeue)',
+    title: 'Step 3: Message Queue & Chat (FIFO Enqueue)',
     action: () => {
       switchTab('panel-queue');
       getEl('select-queue-from').value = 'Aarav';
@@ -1796,23 +2162,22 @@ const demoSteps = [
       getEl('input-queue-text').value = 'Are you ready for the external viva?';
       uiEnqueue();
     },
-    desc: 'Enqueued message #105 to the rear of the FIFO Queue in O(1) time.'
+    desc: 'Enqueued message #105 to the rear of the FIFO Queue in O(1) time and rendered it in the conversation view.'
   },
   {
-    title: 'Step 4: Linked List Delivery & Chat History',
+    title: 'Step 4: Linear Search in Queue Nodes',
+    action: () => {
+      getEl('input-queue-search').value = 'viva';
+      uiSearchQueue();
+    },
+    desc: 'Executed keyword search across Queue nodes from head to tail, demonstrating O(n) traversal with step counter.'
+  },
+  {
+    title: 'Step 5: FIFO Dequeue (Process Next)',
     action: () => {
       uiDequeue();
-      switchTab('panel-chat');
     },
-    desc: 'Dequeued message from FRONT of Queue and inserted it directly into the Chat Linked List at O(1) time.'
-  },
-  {
-    title: 'Step 5: Linear Search in Linked List',
-    action: () => {
-      getEl('input-chat-search').value = 'viva';
-      uiSearchChat();
-    },
-    desc: 'Executed keyword search across chat history nodes, demonstrating O(n) traversal with step counter.'
+    desc: 'Dequeued the oldest message from FRONT of the Queue in O(1) time (FIFO).'
   },
   {
     title: 'Step 6: Stack LIFO Undo',
@@ -1831,7 +2196,7 @@ function startGuidedDemo() {
 
 function runNextDemoStep() {
   if (demoStep >= demoSteps.length) {
-    alert('🎉 Exhibition Demo Tour Complete! All 4 Data Structures successfully demonstrated.');
+    alert('🎉 Exhibition Demo Tour Complete! All 3 Data Structures (Graph, Queue, Stack) successfully demonstrated.');
     return;
   }
   const curr = demoSteps[demoStep];
@@ -1844,55 +2209,234 @@ function runNextDemoStep() {
 }
 
 // ----------------- LIVE BENCHMARK -----------------
-function runLiveBenchmark() {
+async function runLiveBenchmark() {
   const sizes = [1000, 10000, 50000];
-  const results = {};
-  const measure = fn => {
-    const start = performance.now();
-    fn();
-    return (performance.now() - start).toFixed(2);
-  };
+  let results = {};
+  let sourceLabel = 'JavaScript';
 
-  sizes.forEach(n => {
-    // 1. Queue Enqueue & Dequeue
-    const bQueue = new Queue();
-    const tQEnq = measure(() => { for (let i = 0; i < n; i++) bQueue.enqueue(i); });
-    const tQDeq = measure(() => { while (bQueue.dequeue() !== null); });
+  if (cppConnected) {
+    const r = await sendCpp('BENCHMARK');
+    if (r && r.benchmark) {
+      sizes.forEach(n => {
+        const b = r.benchmark[String(n)];
+        results[n] = {
+          tQEnq: Number(b.tQEnq).toFixed(2),
+          tQDeq: Number(b.tQDeq).toFixed(2),
+          tQSearch: Number(b.tQSearch).toFixed(2),
+          tSPush: Number(b.tSPush).toFixed(2),
+          tSPop: Number(b.tSPop).toFixed(2),
+          tGraphBuild: Number(b.tGraphBuild).toFixed(2),
+          tGraphBFS: Number(b.tGraphBFS).toFixed(2)
+        };
+      });
+      sourceLabel = 'C++17 Native';
+    }
+  }
 
-    // 2. Stack Push & Pop
-    const bStack = new Stack();
-    const tSPush = measure(() => { for (let i = 0; i < n; i++) bStack.push(i); });
-    const tSPop = measure(() => { while (!bStack.isEmpty()) bStack.pop(); });
+  if (sourceLabel === 'JavaScript') {
+    const measure = fn => {
+      const start = performance.now();
+      fn();
+      return (performance.now() - start).toFixed(2);
+    };
 
-    // 3. Linked List AddLast & Linear Search
-    const bList = new LinkedList();
-    const tLLAdd = measure(() => { for (let i = 0; i < n; i++) bList.addLast(i); });
-    // Search for worst-case element (end of list)
-    const tLLSearch = measure(() => { bList.search(x => x === n - 1); });
+    sizes.forEach(n => {
+      // 1. Queue Enqueue, Dequeue & Linear Search
+      const bQueue = new Queue();
+      const tQEnq = measure(() => { for (let i = 0; i < n; i++) bQueue.enqueue(i); });
+      const tQSearch = measure(() => { bQueue.search(x => x === n - 1); });
+      const tQDeq = measure(() => { while (bQueue.dequeue() !== null); });
 
-    // 4. Graph Construction & BFS
-    const bGraph = new Graph();
-    const tGraphBuild = measure(() => {
-      for (let i = 0; i < n; i++) bGraph.addUser('u' + i);
-      for (let i = 0; i < n - 1; i++) bGraph.addEdge('u' + i, 'u' + (i + 1));
+      // 2. Stack Push & Pop
+      const bStack = new Stack();
+      const tSPush = measure(() => { for (let i = 0; i < n; i++) bStack.push(i); });
+      const tSPop = measure(() => { while (!bStack.isEmpty()) bStack.pop(); });
+
+      // 3. Graph Construction & BFS
+      const bGraph = new Graph();
+      const tGraphBuild = measure(() => {
+        for (let i = 0; i < n; i++) bGraph.addUser('u' + i);
+        for (let i = 0; i < n - 1; i++) bGraph.addEdge('u' + i, 'u' + (i + 1));
+      });
+      const tGraphBFS = measure(() => { bGraph.bfs('u0'); });
+
+      results[n] = { tQEnq, tQDeq, tQSearch, tSPush, tSPop, tGraphBuild, tGraphBFS };
     });
-    const tGraphBFS = measure(() => { bGraph.bfs('u0'); });
-
-    results[n] = { tQEnq, tQDeq, tSPush, tSPop, tLLAdd, tLLSearch, tGraphBuild, tGraphBFS };
-  });
+  }
 
   const tbody = getEl('table-benchmark-results').querySelector('tbody');
   tbody.innerHTML = `
     <tr><td>Queue Enqueue × n</td><td>O(n) [O(1) per op]</td><td>${results[1000].tQEnq} ms</td><td>${results[10000].tQEnq} ms</td><td>${results[50000].tQEnq} ms</td></tr>
     <tr><td>Queue Dequeue × n</td><td>O(n) [O(1) per op]</td><td>${results[1000].tQDeq} ms</td><td>${results[10000].tQDeq} ms</td><td>${results[50000].tQDeq} ms</td></tr>
+    <tr><td>Queue Search (1 search worst-case)</td><td>O(n)</td><td>${results[1000].tQSearch} ms</td><td>${results[10000].tQSearch} ms</td><td>${results[50000].tQSearch} ms</td></tr>
     <tr><td>Stack Push × n</td><td>O(n) [O(1) per op]</td><td>${results[1000].tSPush} ms</td><td>${results[10000].tSPush} ms</td><td>${results[50000].tSPush} ms</td></tr>
     <tr><td>Stack Pop × n</td><td>O(n) [O(1) per op]</td><td>${results[1000].tSPop} ms</td><td>${results[10000].tSPop} ms</td><td>${results[50000].tSPop} ms</td></tr>
-    <tr><td>Linked List AddLast × n</td><td>O(n) [O(1) per op]</td><td>${results[1000].tLLAdd} ms</td><td>${results[10000].tLLAdd} ms</td><td>${results[50000].tLLAdd} ms</td></tr>
-    <tr><td>Linked List Search (1 search worst-case)</td><td>O(n)</td><td>${results[1000].tLLSearch} ms</td><td>${results[10000].tLLSearch} ms</td><td>${results[50000].tLLSearch} ms</td></tr>
     <tr><td>Graph Build (n vertices + edges)</td><td>O(V + E)</td><td>${results[1000].tGraphBuild} ms</td><td>${results[10000].tGraphBuild} ms</td><td>${results[50000].tGraphBuild} ms</td></tr>
     <tr><td>Graph BFS Traversal</td><td>O(V + E)</td><td>${results[1000].tGraphBFS} ms</td><td>${results[10000].tGraphBFS} ms</td><td>${results[50000].tGraphBFS} ms</td></tr>
   `;
-  logOp('Benchmark executed across 1,000, 10,000 and 50,000 elements.', 'O(n)');
+  lastBenchResults = results;
+  renderBestDSAnalyzer();
+  logOp('Benchmark executed across 1,000, 10,000 and 50,000 elements. Best Data Structure verdict updated.', 'O(n)');
+}
+
+// ----------------- LIVE COMPLEXITY & BEST DS ANALYZER -----------------
+function renderComplexityReference() {
+  const tbody = getEl('table-complexity-ref')?.querySelector('tbody');
+  if (!tbody) return;
+
+  const activeDefs = COMPLEXITY_DEFS.filter(def => (opStats[def.key]?.calls || 0) > 0);
+  if (activeDefs.length === 0) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="8" style="text-align:center; padding: 20px; color: var(--text-sub);">
+          No operations executed yet. Add users, connect contacts, send/process messages, or click <b>⚡ Load Sample</b> to see live time &amp; space complexity.
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  tbody.innerHTML = activeDefs.map(def => {
+    const stat = opStats[def.key];
+    const avgMs = stat.totalMs / stat.calls;
+    const isLast = lastOpKey === def.key;
+    const timeCell = `<span class="live-pill">${fmtDuration(stat.lastMs)}</span> <small style="color:var(--text-sub);">avg ${fmtDuration(avgMs)}</small>`;
+
+    return `
+      <tr class="${isLast ? 'active-op-row' : ''}">
+        <td><b>${def.dsFull}</b></td>
+        <td>${def.op}${isLast ? ' <span style="color:#b45309;font-size:0.75rem;">(Last)</span>' : ''}</td>
+        <td>${def.best}</td>
+        <td>${def.avg}</td>
+        <td>${def.worst}</td>
+        <td>${def.space()}</td>
+        <td><b>${stat.calls}</b></td>
+        <td>${timeCell}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function renderBestDSAnalyzer() {
+  const container = getEl('best-ds-content');
+  const tag = getEl('best-ds-tag');
+  if (!container) return;
+
+  const dsNames = ['Stack', 'Queue', 'Graph'];
+  const totalSessionCalls = dsNames.reduce((acc, name) => {
+    return acc + COMPLEXITY_DEFS.filter(d => d.ds === name).reduce((s, d) => s + (opStats[d.key]?.calls || 0), 0);
+  }, 0);
+
+  if (totalSessionCalls === 0 && !lastBenchResults) {
+    if (tag) tag.textContent = 'Waiting for Data';
+    container.innerHTML = `
+      <div style="text-align:center; padding: 22px 16px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; color:var(--text-sub); font-size:0.9rem;">
+        No data or operations yet. Perform operations in <b>Contacts</b>, <b>Message Queue &amp; Chat</b>, or <b>Undo</b> — or click <b>🚀 Run Benchmark</b> above — to evaluate and rank the best Data Structure.
+      </div>
+    `;
+    return;
+  }
+  const dsProfiles = {
+    'Stack': {
+      icon: '📚',
+      role: 'Recent Actions & Undo (LIFO)',
+      strength: 'All operations (push, pop, peek) are strictly O(1) with minimal contiguous-array memory overhead.',
+      weakness: 'Only accesses the top element; no search or relationship mapping.'
+    },
+    'Queue': {
+      icon: '📨',
+      role: 'Message Queue & Chat View (FIFO)',
+      strength: 'Strict O(1) enqueue & dequeue using head/tail pointers plus O(n) node search—avoids O(n) array shifting.',
+      weakness: 'Keyword search still requires O(n) linear traversal.'
+    },
+    'Graph': {
+      icon: '🕸️',
+      role: 'Contacts & Social Network',
+      strength: 'O(1) edge lookup/add via Adjacency List and O(V+E) BFS shortest path & friend suggestions.',
+      weakness: 'Higher memory footprint O(V+E) for Map + Set adjacency structures.'
+    }
+  };
+
+  // Compute live efficiency score (0-100) for each DS from actual operations + benchmark
+  const scores = {};
+  dsNames.forEach(name => {
+    const defs = COMPLEXITY_DEFS.filter(d => d.ds === name);
+    let calls = 0, o1Calls = 0, totalMs = 0;
+    defs.forEach(d => {
+      const s = opStats[d.key] || { calls: 0, totalMs: 0 };
+      calls += s.calls;
+      if (d.isO1) o1Calls += s.calls;
+      totalMs += s.totalMs;
+    });
+
+    const o1Ratio = calls > 0 ? (o1Calls / calls) : (name === 'Stack' ? 1 : name === 'Queue' ? 0.9 : 0.75);
+    const avgMs = calls > 0 ? totalMs / calls : 0.01;
+
+    // Base algorithmic score: O(1) ratio (up to 65 pts) + space/structure efficiency (up to 25 pts) + speed bonus (up to 10 pts)
+    const spacePts = name === 'Stack' ? 25 : name === 'Queue' ? 22 : 16;
+    let speedPts = Math.max(2, 10 - Math.min(8, avgMs * 2));
+
+    // If benchmark was run at n = 50,000, factor in real measured batch throughput!
+    let benchNote = 'Live session ops';
+    if (lastBenchResults && lastBenchResults[50000]) {
+      const r50 = lastBenchResults[50000];
+      const benchMs = name === 'Stack' ? (parseFloat(r50.tSPush) + parseFloat(r50.tSPop))
+        : name === 'Queue' ? (parseFloat(r50.tQEnq) + parseFloat(r50.tQDeq) + parseFloat(r50.tQSearch))
+        : (parseFloat(r50.tGraphBuild) + parseFloat(r50.tGraphBFS));
+      speedPts = Math.max(1, 10 - Math.min(9, benchMs / 25));
+      benchNote = `50k bench: ${benchMs.toFixed(1)} ms`;
+    }
+
+    const totalScore = Math.min(99, Math.round(o1Ratio * 65 + spacePts + speedPts));
+    scores[name] = { totalScore, calls, o1Ratio: Math.round(o1Ratio * 100), avgMs, benchNote };
+  });
+
+  const ranked = dsNames.slice().sort((a, b) => scores[b].totalScore - scores[a].totalScore);
+  const best = ranked[0];
+  if (tag) tag.textContent = `🏆 Best Overall: ${best}`;
+
+  const totalCalls = dsNames.reduce((acc, n) => acc + scores[n].calls, 0);
+  const verdictReason = lastBenchResults
+    ? `Scored #1 across ${totalCalls} live operations and the 50,000-element empirical benchmark (${scores[best].benchNote}).`
+    : `Scored #1 across ${totalCalls} live session operations with ${scores[best].o1Ratio}% O(1) operations and lowest memory overhead.`;
+
+  const cardsHtml = ranked.map((name, idx) => {
+    const p = dsProfiles[name];
+    const s = scores[name];
+    const isWinner = idx === 0;
+    return `
+      <div class="ds-score-card ${isWinner ? 'winner' : ''}">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <b>${p.icon} ${name}</b>
+          <span style="font-size:0.78rem; font-weight:700; color:${isWinner ? '#b45309' : 'var(--text-sub)'};">
+            ${isWinner ? '🥇 #1 Best' : '#' + (idx + 1)} · ${s.totalScore}/100
+          </span>
+        </div>
+        <div style="font-size:0.75rem; color:var(--text-sub); margin-top:2px;">${p.role}</div>
+        <div class="ds-score-bar-bg"><div class="ds-score-bar-fill" style="width:${s.totalScore}%;"></div></div>
+        <div style="font-size:0.75rem; color:var(--text-main);">
+          Calls: <b>${s.calls}</b> · O(1): <b>${s.o1Ratio}%</b><br>
+          <span style="color:var(--text-sub);">${s.benchNote}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="best-ds-hero">
+      <div>
+        <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.6px; opacity:0.85;">Live Efficiency Verdict</div>
+        <div style="font-size:1.25rem; font-weight:700; margin:2px 0;">${dsProfiles[best].icon} ${best} is currently the Best Performing Data Structure</div>
+        <div style="font-size:0.85rem; opacity:0.92;">${verdictReason}</div>
+      </div>
+      <div class="winner-badge">Score: ${scores[best].totalScore} / 100</div>
+    </div>
+    <div class="ds-score-grid">${cardsHtml}</div>
+    <div style="font-size:0.82rem; color:var(--text-sub); background:#f8fafc; padding:10px 12px; border-radius:8px; border-left:4px solid var(--wa-teal);">
+      <b>💡 Why one size doesn't fit all:</b>
+      <b>${best}</b> wins on raw time &amp; space efficiency (${dsProfiles[best].strength}), while <b>Graph</b> is irreplaceable for social connections &amp; BFS shortest paths, and <b>Queue</b> guarantees fair FIFO message delivery &amp; ordered chat view.
+    </div>
+  `;
 }
 
 // ----------------- TAB NAVIGATION -----------------
@@ -1911,88 +2455,24 @@ document.querySelectorAll('.sidebar .nav-btn').forEach(btn => {
   });
 });
 
-// ----------------- INDEXEDDB PERSISTENCE -----------------
-const DB_NAME = 'WhatsApp_DS_Activity3';
-const DB_VERSION = 1;
-let idb = null;
-
-function initIndexedDB() {
-  return new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, DB_VERSION);
-    req.onupgradeneeded = e => {
-      const db = e.target.result;
-      if (!db.objectStoreNames.contains('appState')) {
-        db.createObjectStore('appState', { keyPath: 'key' });
-      }
-    };
-    req.onsuccess = e => {
-      idb = e.target.result;
-      getEl('db-status').textContent = '🗄️ IndexedDB: Connected';
-      resolve(idb);
-    };
-    req.onerror = e => {
-      getEl('db-status').textContent = '⚠️ Memory Storage Only';
-      reject(e);
-    };
-  });
-}
-
-function saveToDatabase() {
-  if (!idb) return;
-  const snapshot = {
-    key: 'state',
-    users: g.users(),
-    edges: g.edges(),
-    queue: q.toArray(),
-    chat: chatList.toArray(),
-    actions: actionStack.items,
-    msgCounter
-  };
-  try {
-    const tx = idb.transaction('appState', 'readwrite');
-    tx.objectStore('appState').put(snapshot);
-  } catch (err) {
-    console.warn('DB write error:', err);
-  }
-}
-
-async function loadFromDatabase() {
-  if (!idb) return;
-  return new Promise(resolve => {
-    const tx = idb.transaction('appState', 'readonly');
-    const req = tx.objectStore('appState').get('state');
-    req.onsuccess = () => {
-      const snap = req.result;
-      if (snap && (snap.users.length || snap.queue.length || snap.chat.length)) {
-        resetPrototype(true);
-        snap.users.forEach(u => g.addUser(u));
-        snap.edges.forEach(([u1, u2]) => g.addEdge(u1, u2));
-        snap.queue.forEach(m => q.enqueue(m));
-        snap.chat.forEach(m => chatList.addLast(m));
-        snap.actions.forEach(a => actionStack.push(a));
-        msgCounter = snap.msgCounter || 100;
-        updateAllUI();
-        logOp(`💾 <b>Restored state from IndexedDB</b>: ${g.users().length} users, ${q.size} queued, ${chatList.size} in chat.`, 'O(1)');
-      } else {
-        loadSampleData();
-      }
-      resolve();
-    };
-    req.onerror = () => {
-      loadSampleData();
-      resolve();
-    };
-  });
-}
-
 // ----------------- BOOTSTRAP INITIALIZATION -----------------
 window.addEventListener('DOMContentLoaded', async () => {
-  try {
-    await initIndexedDB();
-    await loadFromDatabase();
-  } catch (e) {
-    loadSampleData();
+  await checkCppBackend();
+  if (cppConnected) {
+    const r = await sendCpp('STATE');
+    if (r && r.state && (r.state.users.length || r.state.queue.length)) {
+      updateAllUI();
+      logOp(`💾 <b>Restored from C++ File Database (backend/database.dat)</b>: ${g.users().length} users, ${q.size} queued messages.`, 'O(1)');
+    } else {
+      await loadSampleData();
+    }
+    return;
   }
+  if (serverDbConnected) {
+    const restored = await loadFileDB();
+    if (restored) return;
+  }
+  loadSampleData();
 });
 </script>
 </body>
